@@ -1,0 +1,143 @@
+---
+import AdminLayout from '../../components/layout/AdminLayout.astro';
+import { isEnabled } from '../../lib/features';
+import { getPlausibleStats } from '../../lib/plausible';
+
+export const prerender = false;
+
+const stats7d = isEnabled('plausibleAnalytics') ? await getPlausibleStats('7d') : null;
+const stats30d = isEnabled('plausibleAnalytics') ? await getPlausibleStats('30d') : null;
+---
+
+<AdminLayout title="Аналитика" currentPage="/admin/analytics">
+  {!isEnabled('plausibleAnalytics') ? (
+    <div class="placeholder-card card">
+      <div class="placeholder-icon" aria-hidden="true">📊</div>
+      <h2>Аналитика не подключена</h2>
+      <p>Включите Plausible Analytics в файле <code>site.config.ts</code> и укажите домен в <code>.env</code>.</p>
+      <a href="/admin/settings" class="btn btn-primary">Настройки</a>
+    </div>
+  ) : (
+    <div class="analytics-content">
+      <div class="period-tabs">
+        <div class="stat-group">
+          <h2 class="stat-group-title">За 7 дней</h2>
+          <div class="stats-row">
+            <div class="stat-widget card">
+              <p class="stat-label">Посетители</p>
+              <p class="stat-val">{stats7d?.visitors.toLocaleString('ru') ?? '—'}</p>
+            </div>
+            <div class="stat-widget card">
+              <p class="stat-label">Просмотры</p>
+              <p class="stat-val">{stats7d?.pageviews.toLocaleString('ru') ?? '—'}</p>
+            </div>
+            <div class="stat-widget card">
+              <p class="stat-label">Отказы</p>
+              <p class="stat-val">{stats7d ? `${stats7d.bounceRate}%` : '—'}</p>
+            </div>
+            <div class="stat-widget card">
+              <p class="stat-label">Время на сайте</p>
+              <p class="stat-val">{stats7d ? `${Math.round(stats7d.visitDuration / 60)} мин` : '—'}</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="stat-group">
+          <h2 class="stat-group-title">За 30 дней</h2>
+          <div class="stats-row">
+            <div class="stat-widget card">
+              <p class="stat-label">Посетители</p>
+              <p class="stat-val">{stats30d?.visitors.toLocaleString('ru') ?? '—'}</p>
+            </div>
+            <div class="stat-widget card">
+              <p class="stat-label">Просмотры</p>
+              <p class="stat-val">{stats30d?.pageviews.toLocaleString('ru') ?? '—'}</p>
+            </div>
+            <div class="stat-widget card">
+              <p class="stat-label">Отказы</p>
+              <p class="stat-val">{stats30d ? `${stats30d.bounceRate}%` : '—'}</p>
+            </div>
+            <div class="stat-widget card">
+              <p class="stat-label">Время на сайте</p>
+              <p class="stat-val">{stats30d ? `${Math.round(stats30d.visitDuration / 60)} мин` : '—'}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="plausible-embed-note card">
+        <p>Для расширенной аналитики перейдите в <a href="https://plausible.io" target="_blank" rel="noopener">Plausible Dashboard ↗</a></p>
+      </div>
+    </div>
+  )}
+</AdminLayout>
+
+<style>
+  .placeholder-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-5);
+    text-align: center;
+    padding: var(--space-16);
+    max-width: 480px;
+  }
+
+  .placeholder-icon { font-size: 3rem; }
+
+  .placeholder-card h2 { font-size: var(--text-2xl); }
+
+  .placeholder-card p {
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+
+  .placeholder-card code {
+    background-color: var(--color-surface-2);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+  }
+
+  .stat-group { margin-bottom: var(--space-8); }
+
+  .stat-group-title {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+    color: var(--color-text-muted);
+    font-weight: 600;
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .stat-widget {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .stat-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-faint);
+    font-weight: 600;
+  }
+
+  .stat-val {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-3xl);
+    color: var(--color-primary);
+  }
+
+  .plausible-embed-note {
+    padding: var(--space-4) var(--space-6);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+</style>

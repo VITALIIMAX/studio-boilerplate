@@ -1,0 +1,136 @@
+---
+import AdminLayout from '../../components/layout/AdminLayout.astro';
+import { siteConfig } from '../../../site.config';
+
+export const prerender = false;
+
+type FeatureKey = keyof typeof siteConfig.features;
+
+const modules: { key: FeatureKey; name: string; desc: string; icon: string }[] = [
+  { key: 'blog', name: 'Блог', desc: 'Публикуйте статьи, кейсы и новости компании', icon: '📝' },
+  { key: 'quiz', name: 'Квиз', desc: '3-шаговый квиз для захвата лидов с Telegram-нотификацией', icon: '📋' },
+  { key: 'exitPopup', name: 'Exit Popup', desc: 'Всплывающее окно при попытке покинуть страницу', icon: '🎁' },
+  { key: 'socialProof', name: 'Социальное доказательство', desc: 'Тикер с недавними действиями пользователей', icon: '🔔' },
+  { key: 'countdown', name: 'Таймер обратного отсчёта', desc: 'Счётчик до конца акции или события', icon: '⏰' },
+  { key: 'clientDashboard', name: 'Личный кабинет клиента', desc: 'Панель для клиентов: статус задач, документы', icon: '👤' },
+  { key: 'plausibleAnalytics', name: 'Plausible Analytics', desc: 'Privacy-friendly веб-аналитика без cookies', icon: '📊' },
+  { key: 'yandexMetrika', name: 'Яндекс.Метрика', desc: 'Аналитика от Яндекса с тепловыми картами', icon: '📈' },
+  { key: 'googleAnalytics', name: 'Google Analytics', desc: 'GA4 для отслеживания событий и конверсий', icon: '🔍' },
+  { key: 'multiregion', name: 'Мультирегиональность', desc: 'Отдельные страницы для разных городов', icon: '🗺️' },
+];
+---
+
+<AdminLayout title="Модули" currentPage="/admin/modules">
+  <p class="modules-intro">
+    Управляйте функциональными модулями проекта. Для включения модуля обновите <code>site.config.ts</code>.
+  </p>
+
+  <div class="modules-grid">
+    {modules.map((mod) => {
+      const enabled = siteConfig.features[mod.key];
+      return (
+        <div class:list={['module-card card', { 'module-card--enabled': enabled }]}>
+          <div class="module-card-header">
+            <span class="module-icon" aria-hidden="true">{mod.icon}</span>
+            <span class:list={['badge', enabled ? 'badge-success' : 'badge-primary']}>
+              {enabled ? 'Активен' : 'Отключён'}
+            </span>
+          </div>
+          <h3 class="module-name">{mod.name}</h3>
+          <p class="module-desc">{mod.desc}</p>
+          {!enabled && (
+            <button
+              class="btn btn-secondary module-request-btn"
+              data-module={mod.name}
+              type="button"
+            >
+              Запросить модуль
+            </button>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</AdminLayout>
+
+<style>
+  .modules-intro {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-8);
+    font-size: var(--text-base);
+  }
+
+  .modules-intro code {
+    background-color: var(--color-surface-2);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+    font-size: var(--text-sm);
+  }
+
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .module-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .module-card--enabled {
+    border-color: var(--color-success);
+    background-color: rgb(22 163 74 / 0.04);
+  }
+
+  .module-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .module-icon {
+    font-size: 2rem;
+    line-height: 1;
+  }
+
+  .module-name {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .module-desc {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .module-request-btn {
+    margin-top: auto;
+    font-size: var(--text-sm);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.module-request-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const moduleName = btn.dataset.module ?? '';
+      try {
+        await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: 'Запрос модуля из панели',
+            phone: 'N/A',
+            message: `Запрошен модуль: ${moduleName}`,
+            page: '/admin/modules',
+          }),
+        });
+      } catch (_) {}
+      btn.textContent = 'Запрос отправлен ✓';
+      btn.disabled = true;
+    });
+  });
+</script>

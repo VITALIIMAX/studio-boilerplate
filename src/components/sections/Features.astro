@@ -1,0 +1,148 @@
+---
+interface Feature {
+  icon: string;
+  title: string;
+  description: string;
+}
+
+interface Props {
+  heading?: string;
+  subheading?: string;
+  features: Feature[];
+}
+
+const {
+  heading = 'Почему выбирают нас',
+  subheading,
+  features,
+} = Astro.props;
+
+// First feature gets the spotlight, rest go in a grid
+const [spotlightFeature, ...restFeatures] = features;
+---
+
+<section class="features">
+  <div class="container">
+    {(heading || subheading) && (
+      <div class="section-header">
+        {heading && <h2>{heading}</h2>}
+        {subheading && <p class="section-subheading">{subheading}</p>}
+      </div>
+    )}
+
+    <div class="features-layout">
+      <!-- Spotlight: full-width treatment -->
+      {spotlightFeature && (
+        <div class="feature-spotlight">
+          <div class="feature-spotlight-icon" aria-hidden="true">
+            <span>{spotlightFeature.icon}</span>
+          </div>
+          <div class="feature-spotlight-body">
+            <h3>{spotlightFeature.title}</h3>
+            <p>{spotlightFeature.description}</p>
+          </div>
+        </div>
+      )}
+
+      <!-- Rest: asymmetric grid -->
+      {restFeatures.length > 0 && (
+        <div class="features-grid">
+          {restFeatures.map((feature) => (
+            <div class="feature-card card">
+              <div class="feature-card-icon" aria-hidden="true">
+                <span>{feature.icon}</span>
+              </div>
+              <h3 class="feature-card-title">{feature.title}</h3>
+              <p class="feature-card-desc">{feature.description}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .features {
+    background-color: var(--color-surface);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-12);
+    max-width: var(--content-narrow);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .section-subheading {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .features-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+  }
+
+  .feature-spotlight {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: var(--space-8);
+    align-items: center;
+    background-color: var(--color-primary-highlight);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    padding: var(--space-10) var(--space-12);
+  }
+
+  .feature-spotlight-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+
+  .feature-spotlight-body h3 {
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-4);
+    color: var(--color-text);
+  }
+
+  .feature-spotlight-body p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: var(--space-4);
+  }
+
+  .feature-card-icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-4);
+    line-height: 1;
+  }
+
+  .feature-card-title {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .feature-card-desc {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  @media (max-width: 768px) {
+    .feature-spotlight {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      padding: var(--space-6) var(--space-6);
+    }
+  }
+</style>

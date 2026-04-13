@@ -1,0 +1,290 @@
+---
+interface Props {
+  heading?: string;
+  subheading?: string;
+}
+
+const {
+  heading = 'Свяжитесь с нами',
+  subheading = 'Оставьте заявку и мы перезвоним в течение часа',
+} = Astro.props;
+---
+
+<section class="contact-section">
+  <div class="container container--default">
+    <div class="contact-header">
+      <h2>{heading}</h2>
+      {subheading && <p class="contact-subheading">{subheading}</p>}
+    </div>
+
+    <form
+      id="contact-form"
+      class="contact-form card"
+      novalidate
+      aria-label="Форма обратной связи"
+    >
+      <div class="form-row">
+        <div class="form-field">
+          <label for="contact-name" class="form-label">Ваше имя *</label>
+          <input
+            type="text"
+            id="contact-name"
+            name="name"
+            class="form-input"
+            placeholder="Иван Иванов"
+            required
+            autocomplete="name"
+          />
+          <span class="form-error" id="name-error" role="alert"></span>
+        </div>
+        <div class="form-field">
+          <label for="contact-phone" class="form-label">Телефон *</label>
+          <input
+            type="tel"
+            id="contact-phone"
+            name="phone"
+            class="form-input"
+            placeholder="+7 (999) 000-00-00"
+            required
+            autocomplete="tel"
+          />
+          <span class="form-error" id="phone-error" role="alert"></span>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="contact-message" class="form-label">Сообщение</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          class="form-input"
+          rows="4"
+          placeholder="Расскажите о вашем проекте..."
+        ></textarea>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" class="btn btn-primary btn-submit" id="contact-submit">
+          Отправить заявку
+        </button>
+        <p class="form-privacy">
+          Нажимая кнопку, вы соглашаетесь с{' '}
+          <a href="/privacy">политикой конфиденциальности</a>
+        </p>
+      </div>
+
+      <!-- Success state -->
+      <div class="form-success" id="form-success" hidden aria-live="polite">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+          <polyline points="22 4 12 14.01 9 11.01"/>
+        </svg>
+        <h3>Заявка отправлена!</h3>
+        <p>Мы свяжемся с вами в ближайшее время.</p>
+      </div>
+
+      <!-- Error banner -->
+      <div class="form-error-banner" id="form-error-banner" hidden role="alert">
+        Произошла ошибка. Попробуйте ещё раз или позвоните нам.
+      </div>
+    </form>
+  </div>
+</section>
+
+<style>
+  .contact-header {
+    margin-bottom: var(--space-10);
+    max-width: var(--content-narrow);
+  }
+
+  .contact-header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .contact-subheading {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+  }
+
+  .contact-form {
+    max-width: var(--content-narrow);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .form-error {
+    display: block;
+    font-size: var(--text-xs);
+    color: var(--color-error);
+    min-height: 1em;
+    margin-top: var(--space-1);
+  }
+
+  .form-input.is-invalid {
+    border-color: var(--color-error);
+  }
+
+  .form-footer {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .btn-submit {
+    min-width: 200px;
+  }
+
+  .btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+
+  .form-privacy {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    flex: 1;
+  }
+
+  .form-privacy a {
+    color: var(--color-text-faint);
+    text-decoration: underline;
+  }
+
+  .form-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-8);
+    text-align: center;
+    color: var(--color-success);
+  }
+
+  .form-success h3 {
+    color: var(--color-text);
+    font-size: var(--text-2xl);
+  }
+
+  .form-success p {
+    color: var(--color-text-muted);
+  }
+
+  .form-error-banner {
+    padding: var(--space-4);
+    background-color: rgb(220 38 38 / 0.08);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-md);
+    color: var(--color-error);
+    font-size: var(--text-sm);
+  }
+
+  textarea.form-input {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  @media (max-width: 640px) {
+    .form-row {
+      grid-template-columns: 1fr;
+    }
+
+    .form-footer {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-submit {
+      width: 100%;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const successEl = document.getElementById('form-success');
+  const errorBanner = document.getElementById('form-error-banner');
+  const submitBtn = document.getElementById('contact-submit') as HTMLButtonElement | null;
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Basic validation
+      let valid = true;
+      const name = form.querySelector<HTMLInputElement>('[name="name"]')!;
+      const phone = form.querySelector<HTMLInputElement>('[name="phone"]')!;
+      const nameErr = document.getElementById('name-error')!;
+      const phoneErr = document.getElementById('phone-error')!;
+
+      nameErr.textContent = '';
+      phoneErr.textContent = '';
+      name.classList.remove('is-invalid');
+      phone.classList.remove('is-invalid');
+
+      if (!name.value.trim()) {
+        nameErr.textContent = 'Введите ваше имя';
+        name.classList.add('is-invalid');
+        valid = false;
+      }
+
+      if (!phone.value.trim()) {
+        phoneErr.textContent = 'Введите номер телефона';
+        phone.classList.add('is-invalid');
+        valid = false;
+      }
+
+      if (!valid) return;
+
+      submitBtn!.disabled = true;
+      submitBtn!.textContent = 'Отправляем...';
+
+      // Collect UTM params
+      const params = new URLSearchParams(window.location.search);
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: name.value.trim(),
+            phone: phone.value.trim(),
+            message: (form.querySelector<HTMLTextAreaElement>('[name="message"]')?.value ?? '').trim(),
+            page: window.location.pathname,
+            utmSource: params.get('utm_source') ?? undefined,
+            utmMedium: params.get('utm_medium') ?? undefined,
+            utmCampaign: params.get('utm_campaign') ?? undefined,
+          }),
+        });
+
+        if (res.ok) {
+          form.querySelectorAll<HTMLElement>('.form-row, .form-field, .form-footer').forEach(
+            (el) => (el.hidden = true)
+          );
+          if (successEl) successEl.hidden = false;
+          // Set session flag so exit popup doesn't show
+          try { sessionStorage.setItem('formSubmitted', '1'); } catch (_) {}
+        } else {
+          const data = (await res.json()) as { error?: string };
+          if (errorBanner) {
+            errorBanner.textContent = data.error ?? 'Произошла ошибка.';
+            errorBanner.hidden = false;
+          }
+          submitBtn!.disabled = false;
+          submitBtn!.textContent = 'Отправить заявку';
+        }
+      } catch {
+        if (errorBanner) errorBanner.hidden = false;
+        submitBtn!.disabled = false;
+        submitBtn!.textContent = 'Отправить заявку';
+      }
+    });
+  }
+</script>

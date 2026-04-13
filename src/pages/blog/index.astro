@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import BlogGrid from '../../components/sections/BlogGrid.astro';
+import { isEnabled } from '../../lib/features';
+
+if (!isEnabled('blog')) {
+  return Astro.redirect('/');
+}
+
+// Placeholder posts — replace with Keystatic collection lookup
+const posts = [
+  {
+    slug: 'how-to-choose-web-studio',
+    title: 'Как выбрать веб-студию: 7 критериев',
+    excerpt: 'Рассказываем, на что обращать внимание при выборе подрядчика для разработки сайта.',
+    publishedAt: '2025-10-01',
+    category: 'Советы',
+  },
+  {
+    slug: 'landing-conversion',
+    title: 'Как увеличить конверсию лендинга в 2 раза',
+    excerpt: 'Разбираем 5 элементов, которые напрямую влияют на конверсию посадочной страницы.',
+    publishedAt: '2025-09-15',
+    category: 'Маркетинг',
+  },
+];
+---
+
+<BaseLayout title="Блог" description="Статьи о разработке сайтов, дизайне и digital-маркетинге">
+  <section class="blog-hero">
+    <div class="container">
+      <h1>Блог</h1>
+      <p>Статьи о веб-разработке, дизайне и бизнесе в интернете</p>
+    </div>
+  </section>
+
+  <BlogGrid posts={posts} />
+</BaseLayout>
+
+<style>
+  .blog-hero {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .blog-hero h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .blog-hero p {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+  }
+</style>

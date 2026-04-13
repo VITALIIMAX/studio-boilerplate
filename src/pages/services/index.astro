@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import Services from '../../components/sections/Services.astro';
+import CTABanner from '../../components/sections/CTABanner.astro';
+
+const services = [
+  { slug: 'landing', name: 'Лендинг', description: 'Продающая страница для продукта или услуги с высокой конверсией.', price: '30 000', icon: '📄' },
+  { slug: 'corporate', name: 'Корпоративный сайт', description: 'Многостраничный сайт компании с CMS и удобным управлением.', price: '80 000', icon: '🏢' },
+  { slug: 'ecommerce', name: 'Интернет-магазин', description: 'Полноценный магазин с корзиной, оплатой и управлением товарами.', price: '150 000', icon: '🛒' },
+  { slug: 'webapp', name: 'Веб-приложение', description: 'Сложные интерактивные сервисы и SaaS-продукты под ключ.', price: '200 000', icon: '⚙️' },
+  { slug: 'redesign', name: 'Редизайн', description: 'Обновление существующего сайта: дизайн, UX, производительность.', price: '50 000', icon: '🎨' },
+  { slug: 'seo', name: 'SEO-продвижение', description: 'Комплексное SEO: технический аудит, контент, ссылочный профиль.', price: '20 000', icon: '📈' },
+];
+---
+
+<BaseLayout title="Услуги" description="Услуги веб-студии: разработка сайтов, редизайн, SEO">
+  <section class="services-hero">
+    <div class="container">
+      <h1>Наши услуги</h1>
+      <p>Полный спектр услуг по разработке и продвижению веб-проектов</p>
+    </div>
+  </section>
+
+  <Services services={services} />
+
+  <CTABanner
+    heading="Не нашли нужную услугу?"
+    subheading="Расскажите о задаче — мы найдём решение."
+    ctaText="Обсудить проект"
+    ctaHref="/contacts"
+  />
+</BaseLayout>
+
+<style>
+  .services-hero {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .services-hero h1 {
+    margin-bottom: var(--space-4);
+  }
+
+  .services-hero p {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+  }
+</style>

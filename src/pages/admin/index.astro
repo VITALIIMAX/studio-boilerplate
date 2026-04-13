@@ -1,0 +1,210 @@
+---
+import AdminLayout from '../../components/layout/AdminLayout.astro';
+import { isEnabled } from '../../lib/features';
+import { getPlausibleStats } from '../../lib/plausible';
+
+export const prerender = false;
+
+let stats = null;
+if (isEnabled('plausibleAnalytics')) {
+  stats = await getPlausibleStats('7d');
+}
+
+// Placeholder leads data
+const recentLeads = [
+  { name: 'Иван Петров', phone: '+7 999 000-00-01', message: 'Нужен лендинг', page: '/', time: '10 мин назад' },
+  { name: 'Мария Соколова', phone: '+7 999 000-00-02', message: 'Интернет-магазин', page: '/services', time: '2 часа назад' },
+  { name: 'Алексей Кузнецов', phone: '+7 999 000-00-03', message: 'SEO', page: '/services/seo', time: '5 часов назад' },
+  { name: 'Ольга Иванова', phone: '+7 999 000-00-04', message: 'Редизайн сайта', page: '/', time: '1 день назад' },
+  { name: 'Дмитрий Орлов', phone: '+7 999 000-00-05', message: 'Корп. сайт', page: '/services/corporate', time: '2 дня назад' },
+];
+---
+
+<AdminLayout title="Дашборд" currentPage="/admin">
+  <!-- Widgets row -->
+  <div class="widgets-grid">
+    <div class="widget card">
+      <p class="widget-label">Посетители (7 дней)</p>
+      <p class="widget-value">{stats ? stats.visitors.toLocaleString('ru') : '—'}</p>
+      {!isEnabled('plausibleAnalytics') && (
+        <p class="widget-hint">Включите Plausible в настройках</p>
+      )}
+    </div>
+
+    <div class="widget card">
+      <p class="widget-label">Заявок получено</p>
+      <p class="widget-value">{recentLeads.length}</p>
+      <p class="widget-hint">За всё время</p>
+    </div>
+
+    <div class="widget card">
+      <p class="widget-label">Показатель отказов</p>
+      <p class="widget-value">{stats ? `${stats.bounceRate}%` : '—'}</p>
+      {!isEnabled('plausibleAnalytics') && (
+        <p class="widget-hint">Требует Plausible</p>
+      )}
+    </div>
+
+    <div class="widget card widget--primary">
+      <p class="widget-label">Новых тикетов</p>
+      <p class="widget-value">0</p>
+      <a href="/admin/tickets" class="widget-link">Перейти к тикетам →</a>
+    </div>
+  </div>
+
+  <!-- Recent leads -->
+  <div class="leads-section">
+    <div class="leads-header">
+      <h2 class="leads-title">Последние заявки</h2>
+    </div>
+
+    <div class="leads-table-wrap">
+      <table class="leads-table">
+        <thead>
+          <tr>
+            <th>Имя</th>
+            <th>Телефон</th>
+            <th>Сообщение</th>
+            <th>Страница</th>
+            <th>Время</th>
+          </tr>
+        </thead>
+        <tbody>
+          {recentLeads.map((lead) => (
+            <tr>
+              <td class="lead-name">{lead.name}</td>
+              <td><a href={`tel:${lead.phone}`}>{lead.phone}</a></td>
+              <td class="lead-message">{lead.message}</td>
+              <td class="lead-page">{lead.page}</td>
+              <td class="lead-time">{lead.time}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</AdminLayout>
+
+<style>
+  .widgets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .widget {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .widget--primary {
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-highlight);
+  }
+
+  .widget-label {
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-faint);
+    font-weight: 600;
+  }
+
+  .widget-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-4xl);
+    color: var(--color-primary);
+    line-height: 1;
+  }
+
+  .widget-hint {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+  }
+
+  .widget-link {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-top: auto;
+  }
+
+  .leads-section {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .leads-header {
+    padding: var(--space-5) var(--space-6);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .leads-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .leads-table-wrap {
+    overflow-x: auto;
+  }
+
+  .leads-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .leads-table th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-faint);
+    font-weight: 600;
+    background-color: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .leads-table td {
+    padding: var(--space-4) var(--space-4);
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-text-muted);
+    vertical-align: middle;
+  }
+
+  .leads-table tr:last-child td {
+    border-bottom: none;
+  }
+
+  .leads-table tr:hover td {
+    background-color: var(--color-surface-2);
+  }
+
+  .lead-name {
+    font-weight: 600;
+    color: var(--color-text);
+  }
+
+  .lead-message {
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lead-page {
+    font-family: monospace;
+    font-size: var(--text-xs);
+  }
+
+  .lead-time {
+    color: var(--color-text-faint);
+    white-space: nowrap;
+  }
+</style>

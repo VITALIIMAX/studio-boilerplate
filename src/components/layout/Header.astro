@@ -1,0 +1,346 @@
+---
+import { siteConfig } from '../../../site.config';
+import { isEnabled } from '../../lib/features';
+
+const navItems = [
+  { label: 'Услуги', href: '/services' },
+  { label: 'Проекты', href: '/#cases' },
+  { label: 'О нас', href: '/about' },
+  ...(isEnabled('blog') ? [{ label: 'Блог', href: '/blog' }] : []),
+  { label: 'Контакты', href: '/contacts' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- Logo -->
+    <a href="/" class="header-logo" aria-label={siteConfig.name}>
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 32 32"
+        width="32"
+        height="32"
+        fill="none"
+        aria-hidden="true"
+      >
+        <rect width="32" height="32" rx="8" fill="currentColor" />
+        <path
+          d="M8 10h10a6 6 0 0 1 0 12H8V10zm4 3v6h6a3 3 0 0 0 0-6h-6z"
+          fill="var(--color-text-inverse)"
+        />
+      </svg>
+      <span class="header-logo-name">{siteConfig.name}</span>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="header-nav" aria-label="Основная навигация">
+      <ul role="list">
+        {navItems.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              class:list={['nav-link', { 'nav-link--active': currentPath === item.href }]}
+              aria-current={currentPath === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Right actions -->
+    <div class="header-actions">
+      {isEnabled('darkMode') && (
+        <button
+          class="theme-toggle"
+          data-theme-toggle
+          aria-label="Переключить тему"
+          title="Переключить тему"
+        >
+          <!-- Sun icon (shown in dark mode) -->
+          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+            <line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <!-- Moon icon (shown in light mode) -->
+          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      )}
+
+      <a href="/contacts" class="btn btn-primary header-cta">
+        Связаться
+      </a>
+
+      <!-- Hamburger (mobile) -->
+      <button
+        class="hamburger"
+        aria-label="Открыть меню"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        id="hamburger-btn"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile overlay menu -->
+<div class="mobile-menu" id="mobile-menu" aria-hidden="true" role="dialog" aria-label="Меню">
+  <nav aria-label="Мобильная навигация">
+    <ul role="list">
+      {navItems.map((item) => (
+        <li>
+          <a href={item.href} class="mobile-nav-link">
+            {item.label}
+          </a>
+        </li>
+      ))}
+      <li>
+        <a href="/contacts" class="btn btn-primary" style="width:100%;justify-content:center">
+          Связаться
+        </a>
+      </li>
+    </ul>
+  </nav>
+</div>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-divider);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background-color: rgb(249 250 251 / 0.85); /* --color-surface at 85% opacity fallback */
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-6);
+    height: 64px;
+  }
+
+  .header-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .header-logo:hover {
+    color: var(--color-primary);
+  }
+
+  .header-nav {
+    flex: 1;
+  }
+
+  .header-nav ul {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+  }
+
+  .nav-link {
+    display: block;
+    padding: var(--space-2) var(--space-3);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    border-radius: var(--radius-md);
+    transition: color var(--transition-interactive), background-color var(--transition-interactive);
+    text-decoration: none;
+  }
+
+  .nav-link:hover,
+  .nav-link--active {
+    color: var(--color-primary);
+    background-color: var(--color-primary-highlight);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-shrink: 0;
+  }
+
+  .theme-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: transparent;
+    color: var(--color-text-muted);
+    transition:
+      color var(--transition-interactive),
+      background-color var(--transition-interactive),
+      border-color var(--transition-interactive);
+  }
+
+  .theme-toggle:hover {
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+    background-color: var(--color-primary-highlight);
+  }
+
+  /* Show/hide sun/moon based on theme */
+  :root:not([data-theme="dark"]) .icon-sun,
+  [data-theme="light"] .icon-sun {
+    display: none;
+  }
+
+  [data-theme="dark"] .icon-moon {
+    display: none;
+  }
+
+  :root:not([data-theme]) .icon-sun {
+    display: none;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) .icon-sun {
+      display: block;
+    }
+    :root:not([data-theme]) .icon-moon {
+      display: none;
+    }
+  }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 24px;
+    height: 18px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: var(--color-text);
+    border-radius: var(--radius-full);
+    transition: transform var(--transition-interactive), opacity var(--transition-interactive);
+  }
+
+  /* Mobile overlay */
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99;
+    background-color: var(--color-surface);
+    padding: 80px var(--space-6) var(--space-8);
+    overflow-y: auto;
+  }
+
+  .mobile-menu.is-open {
+    display: block;
+  }
+
+  .mobile-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    list-style: none;
+  }
+
+  .mobile-nav-link {
+    display: block;
+    padding: var(--space-4) var(--space-4);
+    font-size: var(--text-xl);
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-text);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: color var(--transition-interactive), background-color var(--transition-interactive);
+  }
+
+  .mobile-nav-link:hover {
+    color: var(--color-primary);
+    background-color: var(--color-primary-highlight);
+  }
+
+  @media (max-width: 768px) {
+    .header-nav,
+    .header-cta {
+      display: none;
+    }
+
+    .hamburger {
+      display: flex;
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+</style>
+
+<script>
+  const hamburger = document.getElementById('hamburger-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+
+  if (hamburger && mobileMenu) {
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.contains('is-open');
+      if (isOpen) {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      } else {
+        mobileMenu.classList.add('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'false');
+        hamburger.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+    });
+
+    // Close on link click
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+</script>

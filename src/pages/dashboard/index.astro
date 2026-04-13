@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import { isEnabled } from '../../lib/features';
+
+export const prerender = false;
+
+if (!isEnabled('clientDashboard')) {
+  return Astro.redirect('/');
+}
+---
+
+<BaseLayout title="Личный кабинет" noindex>
+  <section class="dashboard">
+    <div class="container container--default">
+      <h1>Личный кабинет</h1>
+      <p class="dashboard-lead">
+        Здесь вы можете отслеживать статус своих проектов и задач.
+      </p>
+
+      <div class="dashboard-grid">
+        <div class="dash-card card">
+          <h3>Активные проекты</h3>
+          <p class="dash-empty">Проектов пока нет.</p>
+        </div>
+
+        <div class="dash-card card">
+          <h3>Открытые задачи</h3>
+          <p class="dash-empty">Задач пока нет.</p>
+        </div>
+
+        <div class="dash-card card">
+          <h3>Документы</h3>
+          <p class="dash-empty">Документов пока нет.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .dashboard {
+    padding-block: var(--space-16);
+  }
+
+  .dashboard h1 { margin-bottom: var(--space-4); }
+
+  .dashboard-lead {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-10);
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .dash-card h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-4);
+  }
+
+  .dash-empty {
+    color: var(--color-text-faint);
+    font-size: var(--text-sm);
+  }
+</style>

@@ -1,0 +1,127 @@
+---
+interface Stat {
+  value: string;
+  label: string;
+  suffix?: string;
+}
+
+interface Props {
+  heading?: string;
+  stats: Stat[];
+}
+
+const { heading, stats } = Astro.props;
+---
+
+<section class="stats">
+  <div class="container">
+    {heading && <h2 class="stats-heading">{heading}</h2>}
+    <div class="stats-grid">
+      {stats.map((stat) => (
+        <div class="stat-item">
+          <div class="stat-value">
+            <span class="stat-number" data-target={stat.value}>0</span>
+            {stat.suffix && <span class="stat-suffix">{stat.suffix}</span>}
+          </div>
+          <p class="stat-label">{stat.label}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .stats {
+    background-color: var(--color-primary);
+    padding-block: var(--space-16);
+  }
+
+  .stats-heading {
+    color: var(--color-text-inverse);
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-8);
+    text-align: center;
+  }
+
+  .stat-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .stat-value {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+  }
+
+  .stat-number {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-hero);
+    color: var(--color-text-inverse);
+    line-height: 1;
+  }
+
+  .stat-suffix {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-4xl);
+    color: var(--color-text-inverse);
+    opacity: 0.85;
+  }
+
+  .stat-label {
+    font-size: var(--text-base);
+    color: var(--color-text-inverse);
+    opacity: 0.75;
+    max-width: 16ch;
+  }
+</style>
+
+<script>
+  function animateCounter(el: HTMLElement, target: number, duration = 1500) {
+    const start = performance.now();
+    const isDecimal = target !== Math.floor(target);
+
+    function step(now: number) {
+      const progress = Math.min((now - start) / duration, 1);
+      // Ease-out cubic
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const current = eased * target;
+      el.textContent = isDecimal
+        ? current.toFixed(1)
+        : Math.floor(current).toString();
+      if (progress < 1) requestAnimationFrame(step);
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const numbers = entry.target.querySelectorAll<HTMLElement>('[data-target]');
+        numbers.forEach((el) => {
+          const raw = el.dataset.target ?? '0';
+          const target = parseFloat(raw.replace(/[^\d.]/g, ''));
+          animateCounter(el, target);
+        });
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  document.querySelectorAll('.stats-grid').forEach((el) => {
+    observer.observe(el);
+  });
+</script>

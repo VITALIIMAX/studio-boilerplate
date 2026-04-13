@@ -1,0 +1,83 @@
+---
+import { siteConfig } from '../../site.config';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  canonical?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const {
+  title,
+  description = siteConfig.description,
+  ogImage = siteConfig.seo.ogImage,
+  canonical,
+  noindex = false,
+  jsonLd,
+} = Astro.props;
+
+const canonicalURL = canonical
+  ? new URL(canonical, siteConfig.url).toString()
+  : new URL(Astro.url.pathname, siteConfig.url).toString();
+
+const ogImageURL = ogImage.startsWith('http')
+  ? ogImage
+  : new URL(ogImage, siteConfig.url).toString();
+
+const fullTitle = title === siteConfig.name
+  ? title
+  : `${title} | ${siteConfig.name}`;
+
+// JSON-LD
+const defaultJsonLd = siteConfig.seo.jsonLdType === 'LocalBusiness'
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'LocalBusiness',
+      name: siteConfig.name,
+      description: siteConfig.description,
+      url: siteConfig.url,
+      telephone: siteConfig.phone,
+      email: siteConfig.email,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: siteConfig.address,
+      },
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: siteConfig.name,
+      description: siteConfig.description,
+      url: siteConfig.url,
+    };
+
+const structuredData = jsonLd ?? defaultJsonLd;
+---
+
+<!-- Primary Meta Tags -->
+<title>{fullTitle}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonicalURL} />
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+{!noindex && <meta name="robots" content="index, follow" />}
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:title" content={fullTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageURL} />
+<meta property="og:site_name" content={siteConfig.name} />
+<meta property="og:locale" content="ru_RU" />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={fullTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageURL} />
+
+<!-- JSON-LD -->
+<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />

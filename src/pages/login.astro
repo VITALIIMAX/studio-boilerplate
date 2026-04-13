@@ -1,0 +1,207 @@
+---
+import { siteConfig } from '../../site.config';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+export const prerender = false;
+
+// If already authenticated, redirect to admin
+const cookieHeader = Astro.request.headers.get('cookie') ?? '';
+const hasSession = /studio\.session_token|better-auth\.session_token/.test(cookieHeader);
+
+if (hasSession) {
+  return Astro.redirect('/admin');
+}
+
+const nextUrl = Astro.url.searchParams.get('next') ?? '/admin';
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Вход — {siteConfig.name}</title>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@400,500,700,800&display=swap"
+    />
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch(e) {}
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+  <body class="login-body">
+    <div class="login-container">
+      <a href="/" class="login-brand">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" />
+          <path d="M8 10h10a6 6 0 0 1 0 12H8V10zm4 3v6h6a3 3 0 0 0 0-6h-6z" fill="var(--color-surface)" />
+        </svg>
+        <span>{siteConfig.name}</span>
+      </a>
+
+      <div class="login-card card">
+        <h1 class="login-title">Вход в панель</h1>
+        <p class="login-subtitle">Введите email и пароль для доступа</p>
+
+        <form class="login-form" id="login-form" novalidate>
+          <div class="form-field">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="admin@example.ru"
+              required
+              autocomplete="email"
+            />
+          </div>
+          <div class="form-field">
+            <label for="password" class="form-label">Пароль</label>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="••••••••"
+              required
+              autocomplete="current-password"
+            />
+          </div>
+
+          <div class="login-error" id="login-error" hidden role="alert"></div>
+
+          <button type="submit" class="btn btn-primary" id="login-submit" style="width:100%">
+            Войти
+          </button>
+        </form>
+      </div>
+
+      <p class="login-back">
+        <a href="/">← Вернуться на сайт</a>
+      </p>
+    </div>
+
+    <script define:vars={{ nextUrl }}>
+      document.getElementById('login-form')?.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = document.getElementById('email').value.trim();
+        const password = document.getElementById('password').value;
+        const errorEl = document.getElementById('login-error');
+        const submitBtn = document.getElementById('login-submit');
+
+        errorEl.hidden = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Входим...';
+
+        try {
+          const res = await fetch('/api/auth/sign-in/email', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password }),
+            credentials: 'include',
+          });
+
+          if (res.ok) {
+            window.location.href = nextUrl;
+          } else {
+            const data = await res.json().catch(() => ({}));
+            errorEl.textContent = data.error?.message ?? 'Неверный email или пароль';
+            errorEl.hidden = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Войти';
+          }
+        } catch {
+          errorEl.textContent = 'Ошибка соединения. Попробуйте ещё раз.';
+          errorEl.hidden = false;
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Войти';
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style>
+  .login-body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100dvh;
+    background-color: var(--color-bg);
+    padding: var(--space-6);
+  }
+
+  .login-container {
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .login-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    color: var(--color-primary);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-xl);
+    text-decoration: none;
+  }
+
+  .login-card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .login-title {
+    font-size: var(--text-2xl);
+    text-align: center;
+  }
+
+  .login-subtitle {
+    text-align: center;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    margin-top: calc(-1 * var(--space-3));
+  }
+
+  .login-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .login-error {
+    padding: var(--space-3) var(--space-4);
+    background-color: rgb(220 38 38 / 0.08);
+    border: 1px solid var(--color-error);
+    border-radius: var(--radius-md);
+    color: var(--color-error);
+    font-size: var(--text-sm);
+  }
+
+  .login-back {
+    text-align: center;
+    font-size: var(--text-sm);
+  }
+
+  .login-back a {
+    color: var(--color-text-faint);
+    transition: color var(--transition-interactive);
+  }
+
+  .login-back a:hover {
+    color: var(--color-primary);
+  }
+</style>

@@ -1,0 +1,244 @@
+---
+import { isEnabled } from '../../lib/features';
+
+if (!isEnabled('exitPopup')) return;
+
+interface Props {
+  headline: string;
+  offerText: string;
+  ctaText: string;
+}
+
+const {
+  headline = 'Подождите!',
+  offerText = 'Оставьте заявку прямо сейчас и получите бесплатный аудит вашего сайта.',
+  ctaText = 'Получить аудит бесплатно',
+} = Astro.props;
+---
+
+<div
+  class="exit-popup-overlay"
+  id="exit-popup"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Специальное предложение"
+  hidden
+>
+  <div class="exit-popup-card">
+    <button
+      class="exit-popup-close"
+      id="exit-popup-close"
+      aria-label="Закрыть"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+
+    <div class="exit-popup-icon" aria-hidden="true">🎁</div>
+    <h2 class="exit-popup-headline">{headline}</h2>
+    <p class="exit-popup-offer">{offerText}</p>
+
+    <form class="exit-popup-form" id="exit-popup-form" novalidate>
+      <input
+        type="tel"
+        class="form-input"
+        id="exit-popup-phone"
+        placeholder="+7 (999) 000-00-00"
+        required
+        autocomplete="tel"
+        aria-label="Ваш телефон"
+      />
+      <button type="submit" class="btn btn-primary" style="width:100%">
+        {ctaText}
+      </button>
+    </form>
+
+    <p class="exit-popup-skip">
+      <button type="button" id="exit-popup-skip" class="btn-link">
+        Нет, спасибо
+      </button>
+    </p>
+  </div>
+</div>
+
+<style>
+  .exit-popup-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: rgb(0 0 0 / 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-4);
+    backdrop-filter: blur(4px);
+  }
+
+  .exit-popup-overlay[hidden] {
+    display: none;
+  }
+
+  .exit-popup-card {
+    position: relative;
+    background-color: var(--color-bg);
+    border-radius: var(--radius-xl);
+    padding: var(--space-10) var(--space-8);
+    max-width: 420px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+    animation: popup-in 250ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes popup-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92) translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  .exit-popup-close {
+    position: absolute;
+    top: var(--space-4);
+    right: var(--space-4);
+    background: transparent;
+    border: none;
+    color: var(--color-text-faint);
+    cursor: pointer;
+    padding: var(--space-1);
+    border-radius: var(--radius-sm);
+    transition: color var(--transition-interactive);
+  }
+
+  .exit-popup-close:hover {
+    color: var(--color-text);
+  }
+
+  .exit-popup-icon {
+    font-size: 3rem;
+    line-height: 1;
+  }
+
+  .exit-popup-headline {
+    font-size: var(--text-2xl);
+    color: var(--color-text);
+  }
+
+  .exit-popup-offer {
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+
+  .exit-popup-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .exit-popup-skip {
+    font-size: var(--text-sm);
+  }
+
+  .btn-link {
+    background: none;
+    border: none;
+    color: var(--color-text-faint);
+    font-size: var(--text-sm);
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    font-family: inherit;
+    transition: color var(--transition-interactive);
+  }
+
+  .btn-link:hover {
+    color: var(--color-text-muted);
+  }
+</style>
+
+<script>
+  const POPUP_KEY = 'exitPopupShown';
+
+  function shouldShow(): boolean {
+    try {
+      if (sessionStorage.getItem(POPUP_KEY)) return false;
+      if (sessionStorage.getItem('formSubmitted')) return false;
+    } catch (_) {}
+    return true;
+  }
+
+  function dismiss() {
+    const popup = document.getElementById('exit-popup');
+    if (popup) popup.hidden = true;
+    try { sessionStorage.setItem(POPUP_KEY, '1'); } catch (_) {}
+  }
+
+  function show() {
+    if (!shouldShow()) return;
+    const popup = document.getElementById('exit-popup');
+    if (popup) {
+      popup.hidden = false;
+      // Focus first focusable element
+      const focusable = popup.querySelector<HTMLElement>('input, button');
+      focusable?.focus();
+    }
+    try { sessionStorage.setItem(POPUP_KEY, '1'); } catch (_) {}
+  }
+
+  // Desktop: mouseleave to top
+  document.addEventListener('mouseleave', (e) => {
+    if (e.clientY <= 0) show();
+  });
+
+  // Mobile: 30s inactivity
+  let inactivityTimer: ReturnType<typeof setTimeout>;
+  function resetTimer() {
+    clearTimeout(inactivityTimer);
+    inactivityTimer = setTimeout(show, 30_000);
+  }
+  ['touchstart', 'scroll', 'keypress'].forEach((ev) => {
+    document.addEventListener(ev, resetTimer, { passive: true });
+  });
+  resetTimer();
+
+  // Close handlers
+  document.getElementById('exit-popup-close')?.addEventListener('click', dismiss);
+  document.getElementById('exit-popup-skip')?.addEventListener('click', dismiss);
+
+  // Close on overlay click
+  document.getElementById('exit-popup')?.addEventListener('click', (e) => {
+    if (e.target === e.currentTarget) dismiss();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') dismiss();
+  });
+
+  // Form submit
+  document.getElementById('exit-popup-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const phoneInput = document.getElementById('exit-popup-phone') as HTMLInputElement;
+    const phone = phoneInput?.value.trim();
+    if (!phone) return;
+
+    try {
+      await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: 'Exit Popup', phone, message: 'Заявка из exit-popup' }),
+      });
+    } catch (_) {}
+
+    dismiss();
+    try { sessionStorage.setItem('formSubmitted', '1'); } catch (_) {}
+  });
+</script>

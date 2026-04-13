@@ -1,0 +1,164 @@
+---
+interface Post {
+  slug: string;
+  title: string;
+  excerpt: string;
+  publishedAt: string;
+  coverImage?: string;
+  category?: string;
+}
+
+interface Props {
+  heading?: string;
+  posts: Post[];
+}
+
+const { heading = 'Блог', posts } = Astro.props;
+---
+
+<section class="blog-grid-section">
+  <div class="container">
+    {heading && (
+      <div class="section-header">
+        <h2>{heading}</h2>
+      </div>
+    )}
+
+    <div class="blog-grid">
+      {posts.map((post) => (
+        <a href={`/blog/${post.slug}`} class="post-card">
+          {post.coverImage && (
+            <div class="post-card-image">
+              <img
+                src={post.coverImage}
+                alt={post.title}
+                loading="lazy"
+                width="640"
+                height="360"
+              />
+            </div>
+          )}
+          <div class="post-card-body">
+            <div class="post-card-meta">
+              {post.category && (
+                <span class="badge badge-primary">{post.category}</span>
+              )}
+              <time
+                class="post-card-date"
+                datetime={post.publishedAt}
+              >
+                {new Date(post.publishedAt).toLocaleDateString('ru-RU', {
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </time>
+            </div>
+            <h3 class="post-card-title">{post.title}</h3>
+            <p class="post-card-excerpt">{post.excerpt}</p>
+            <span class="post-card-link">Читать далее →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .post-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    transition:
+      box-shadow var(--transition-interactive),
+      transform var(--transition-interactive),
+      border-color var(--transition-interactive);
+  }
+
+  .post-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+    border-color: var(--color-primary);
+  }
+
+  .post-card-image {
+    aspect-ratio: 16/9;
+    overflow: hidden;
+    background-color: var(--color-surface-2);
+  }
+
+  .post-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-interactive);
+  }
+
+  .post-card:hover .post-card-image img {
+    transform: scale(1.04);
+  }
+
+  .post-card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    flex: 1;
+  }
+
+  .post-card-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .post-card-date {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+  }
+
+  .post-card-title {
+    font-size: var(--text-xl);
+    color: var(--color-text);
+    line-height: 1.3;
+  }
+
+  .post-card-excerpt {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .post-card-link {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-primary);
+    transition: color var(--transition-interactive);
+    margin-top: var(--space-2);
+  }
+
+  .post-card:hover .post-card-link {
+    color: var(--color-primary-hover);
+  }
+</style>

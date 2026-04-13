@@ -1,0 +1,129 @@
+---
+import BaseLayout from '../../components/layout/BaseLayout.astro';
+import CTABanner from '../../components/sections/CTABanner.astro';
+import ContactForm from '../../components/sections/ContactForm.astro';
+
+export const prerender = false;
+
+const { slug } = Astro.params;
+
+// Placeholder data — replace with Keystatic collection lookup
+const serviceData: Record<string, { name: string; description: string; price: string; icon: string }> = {
+  landing: { name: 'Лендинг', description: 'Продающая страница с высокой конверсией. Разрабатываем с нуля или на основе вашего дизайна.', price: 'от 30 000 ₽', icon: '📄' },
+  corporate: { name: 'Корпоративный сайт', description: 'Многостраничный сайт компании с CMS для самостоятельного управления контентом.', price: 'от 80 000 ₽', icon: '🏢' },
+  ecommerce: { name: 'Интернет-магазин', description: 'Полноценный магазин с корзиной, оплатой, каталогом и панелью управления.', price: 'от 150 000 ₽', icon: '🛒' },
+  webapp: { name: 'Веб-приложение', description: 'Сложные интерактивные сервисы и SaaS-продукты с авторизацией и ролевой моделью.', price: 'от 200 000 ₽', icon: '⚙️' },
+  redesign: { name: 'Редизайн', description: 'Обновляем устаревший сайт: новый дизайн, улучшенный UX, оптимизация производительности.', price: 'от 50 000 ₽', icon: '🎨' },
+  seo: { name: 'SEO-продвижение', description: 'Технический аудит, контентная стратегия, ссылочный профиль, позиции в поиске.', price: 'от 20 000 ₽/мес', icon: '📈' },
+};
+
+const service = serviceData[slug ?? ''];
+
+if (!service) {
+  return Astro.redirect('/services');
+}
+---
+
+<BaseLayout title={service.name} description={service.description}>
+  <section class="service-page">
+    <div class="container container--default">
+      <div class="service-header">
+        <div class="service-hero-icon" aria-hidden="true">{service.icon}</div>
+        <div>
+          <h1>{service.name}</h1>
+          <p class="service-price">{service.price}</p>
+        </div>
+      </div>
+      <p class="service-description">{service.description}</p>
+
+      <div class="service-features">
+        <h2>Что входит</h2>
+        <ul>
+          <li>Брифинг и анализ задачи</li>
+          <li>Прототипирование и UX-дизайн</li>
+          <li>Разработка и тестирование</li>
+          <li>Настройка аналитики</li>
+          <li>Обучение работе с CMS</li>
+          <li>Поддержка 3 месяца</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <ContactForm heading={`Заказать ${service.name}`} />
+
+  <CTABanner
+    heading="Нужна консультация?"
+    subheading="Ответим на вопросы в Telegram или по телефону"
+    ctaText="Написать в Telegram"
+    ctaHref="/contacts"
+  />
+</BaseLayout>
+
+<style>
+  .service-page {
+    padding-block: var(--space-16) var(--space-12);
+  }
+
+  .service-header {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-5);
+    margin-bottom: var(--space-6);
+  }
+
+  .service-hero-icon {
+    font-size: 3.5rem;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .service-page h1 {
+    margin-bottom: var(--space-2);
+  }
+
+  .service-price {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-2xl);
+    color: var(--color-primary);
+  }
+
+  .service-description {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+    line-height: 1.7;
+    margin-bottom: var(--space-12);
+  }
+
+  .service-features h2 {
+    margin-bottom: var(--space-5);
+  }
+
+  .service-features ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-3);
+    list-style: none;
+  }
+
+  .service-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    background-color: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .service-features li::before {
+    content: '✓';
+    color: var(--color-success);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+</style>

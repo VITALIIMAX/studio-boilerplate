@@ -1,0 +1,150 @@
+---
+import { isEnabled } from '../../lib/features';
+
+if (!isEnabled('countdown')) return;
+
+interface Props {
+  targetDate: string; // ISO date string
+  heading?: string;
+  expiredText?: string;
+}
+
+const {
+  targetDate,
+  heading = 'Акция заканчивается через:',
+  expiredText = 'Акция завершена',
+} = Astro.props;
+---
+
+<div class="countdown" id="countdown" aria-label="Обратный отсчёт">
+  <p class="countdown-heading">{heading}</p>
+  <div class="countdown-display" id="countdown-display" aria-live="off">
+    <div class="countdown-unit">
+      <span class="countdown-value" id="cd-days">--</span>
+      <span class="countdown-label">дней</span>
+    </div>
+    <span class="countdown-sep" aria-hidden="true">:</span>
+    <div class="countdown-unit">
+      <span class="countdown-value" id="cd-hours">--</span>
+      <span class="countdown-label">часов</span>
+    </div>
+    <span class="countdown-sep" aria-hidden="true">:</span>
+    <div class="countdown-unit">
+      <span class="countdown-value" id="cd-minutes">--</span>
+      <span class="countdown-label">минут</span>
+    </div>
+    <span class="countdown-sep" aria-hidden="true">:</span>
+    <div class="countdown-unit">
+      <span class="countdown-value" id="cd-seconds">--</span>
+      <span class="countdown-label">секунд</span>
+    </div>
+  </div>
+  <p class="countdown-expired" id="countdown-expired" hidden>{expiredText}</p>
+</div>
+
+<style>
+  .countdown {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-6);
+    background-color: var(--color-surface-2);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .countdown-heading {
+    font-family: var(--font-display);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .countdown-display {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .countdown-unit {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    align-items: center;
+    min-width: 60px;
+  }
+
+  .countdown-value {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-4xl);
+    color: var(--color-primary);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .countdown-label {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .countdown-sep {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    color: var(--color-text-faint);
+    margin-bottom: 16px;
+  }
+
+  .countdown-expired {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: var(--color-error);
+    font-size: var(--text-xl);
+  }
+</style>
+
+<script define:vars={{ targetDate }}>
+  const target = new Date(targetDate).getTime();
+
+  const daysEl = document.getElementById('cd-days');
+  const hoursEl = document.getElementById('cd-hours');
+  const minutesEl = document.getElementById('cd-minutes');
+  const secondsEl = document.getElementById('cd-seconds');
+  const displayEl = document.getElementById('countdown-display');
+  const expiredEl = document.getElementById('countdown-expired');
+
+  function pad(n) {
+    return String(n).padStart(2, '0');
+  }
+
+  function update() {
+    const now = Date.now();
+    const diff = target - now;
+
+    if (diff <= 0) {
+      if (displayEl) displayEl.hidden = true;
+      if (expiredEl) expiredEl.hidden = false;
+      return;
+    }
+
+    const days = Math.floor(diff / 86_400_000);
+    const hours = Math.floor((diff % 86_400_000) / 3_600_000);
+    const minutes = Math.floor((diff % 3_600_000) / 60_000);
+    const seconds = Math.floor((diff % 60_000) / 1_000);
+
+    if (daysEl) daysEl.textContent = pad(days);
+    if (hoursEl) hoursEl.textContent = pad(hours);
+    if (minutesEl) minutesEl.textContent = pad(minutes);
+    if (secondsEl) secondsEl.textContent = pad(seconds);
+
+    setTimeout(update, 1000);
+  }
+
+  update();
+</script>

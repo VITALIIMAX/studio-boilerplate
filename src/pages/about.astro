@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import CTABanner from '../components/sections/CTABanner.astro';
+import Stats from '../components/sections/Stats.astro';
+import { siteConfig } from '../../site.config';
+
+const team = [
+  { name: 'Алексей Иванов', role: 'CEO & Lead Developer', photo: '' },
+  { name: 'Мария Соколова', role: 'UX/UI Designer', photo: '' },
+  { name: 'Никита Орлов', role: 'Frontend Developer', photo: '' },
+  { name: 'Екатерина Власова', role: 'Project Manager', photo: '' },
+];
+
+const stats = [
+  { value: '6', label: 'Лет на рынке', suffix: '+' },
+  { value: '127', label: 'Проектов', suffix: '+' },
+  { value: '98', label: 'Довольных клиентов', suffix: '%' },
+];
+---
+
+<BaseLayout title="О нас" description={`О компании ${siteConfig.name} — команда, ценности, история`}>
+  <section class="about-hero">
+    <div class="container container--default">
+      <h1>О нас</h1>
+      <p class="about-lead">
+        Мы — команда разработчиков и дизайнеров, которая помогает бизнесу расти в интернете.
+        С {new Date().getFullYear() - 6} года создаём сайты, которые работают на результат.
+      </p>
+    </div>
+  </section>
+
+  <Stats stats={stats} />
+
+  <section class="about-values">
+    <div class="container container--default">
+      <h2>Наши ценности</h2>
+      <div class="values-grid">
+        {[
+          { icon: '🎯', title: 'Результат', desc: 'Каждое решение оцениваем через призму бизнес-метрик клиента.' },
+          { icon: '🤝', title: 'Честность', desc: 'Говорим прямо о сроках, стоимости и рисках. Никаких сюрпризов.' },
+          { icon: '⚡', title: 'Скорость', desc: 'Уважаем ваше время. Держим дедлайны и оперативно решаем вопросы.' },
+          { icon: '🔧', title: 'Качество', desc: 'Код ревью, тесты, CI/CD — техническое качество не обсуждается.' },
+        ].map((v) => (
+          <div class="value-card card">
+            <div class="value-icon" aria-hidden="true">{v.icon}</div>
+            <h3>{v.title}</h3>
+            <p>{v.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="about-team">
+    <div class="container container--default">
+      <h2>Команда</h2>
+      <div class="team-grid">
+        {team.map((member) => (
+          <div class="team-card card">
+            <div class="team-avatar" aria-hidden="true">{member.name.charAt(0)}</div>
+            <h3 class="team-name">{member.name}</h3>
+            <p class="team-role">{member.role}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CTABanner
+    heading="Давайте работать вместе"
+    subheading="Расскажите о вашем проекте — подберём оптимальное решение."
+    ctaText="Связаться с нами"
+    ctaHref="/contacts"
+  />
+</BaseLayout>
+
+<style>
+  .about-hero {
+    padding-block: var(--space-20) var(--space-16);
+  }
+
+  .about-hero h1 {
+    margin-bottom: var(--space-5);
+  }
+
+  .about-lead {
+    font-size: var(--text-xl);
+    color: var(--color-text-muted);
+    max-width: 52ch;
+    line-height: 1.7;
+  }
+
+  .about-values,
+  .about-team {
+    background-color: var(--color-surface);
+  }
+
+  .about-values h2,
+  .about-team h2 {
+    margin-bottom: var(--space-10);
+  }
+
+  .values-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: var(--space-5);
+  }
+
+  .value-icon {
+    font-size: 2rem;
+    margin-bottom: var(--space-4);
+  }
+
+  .value-card h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-3);
+  }
+
+  .value-card p {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+  }
+
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: var(--space-5);
+    text-align: center;
+  }
+
+  .team-card {
+    align-items: center;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .team-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-primary-highlight);
+    color: var(--color-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-3xl);
+  }
+
+  .team-name {
+    font-size: var(--text-base);
+    font-weight: 600;
+  }
+
+  .team-role {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+</style>

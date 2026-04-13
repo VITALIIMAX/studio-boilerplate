@@ -1,0 +1,79 @@
+---
+interface Props {
+  heading: string;
+  subheading?: string;
+  ctaText: string;
+  ctaHref: string;
+}
+
+const { heading, subheading, ctaText, ctaHref } = Astro.props;
+---
+
+<section class="cta-banner">
+  <div class="container cta-banner-inner">
+    <div class="cta-banner-text">
+      <h2>{heading}</h2>
+      {subheading && <p>{subheading}</p>}
+    </div>
+    <a href={ctaHref} class="btn cta-banner-btn">{ctaText}</a>
+  </div>
+</section>
+
+<style>
+  .cta-banner {
+    background-color: var(--color-primary);
+    padding-block: var(--space-16);
+  }
+
+  .cta-banner-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-8);
+  }
+
+  .cta-banner-text h2 {
+    color: var(--color-text-inverse);
+    font-size: var(--text-3xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .cta-banner-text p {
+    color: var(--color-text-inverse);
+    opacity: 0.8;
+    font-size: var(--text-lg);
+    max-width: 48ch;
+  }
+
+  .cta-banner-btn {
+    background-color: var(--color-text-inverse);
+    color: var(--color-primary);
+    border-color: var(--color-text-inverse);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    flex-shrink: 0;
+    transition:
+      background-color var(--transition-interactive),
+      color var(--transition-interactive),
+      box-shadow var(--transition-interactive),
+      transform var(--transition-interactive);
+  }
+
+  .cta-banner-btn:hover {
+    background-color: var(--color-primary-highlight);
+    color: var(--color-primary-active);
+    box-shadow: var(--shadow-lg);
+  }
+
+  @media (max-width: 640px) {
+    .cta-banner-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .cta-banner-btn {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

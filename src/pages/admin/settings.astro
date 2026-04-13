@@ -1,0 +1,180 @@
+---
+import AdminLayout from '../../components/layout/AdminLayout.astro';
+import { siteConfig } from '../../../site.config';
+
+export const prerender = false;
+---
+
+<AdminLayout title="Настройки" currentPage="/admin/settings">
+  <form class="settings-form" id="settings-form">
+    <div class="settings-section">
+      <h2 class="settings-section-title">Информация о компании</h2>
+      <div class="settings-grid">
+        <div class="form-field">
+          <label class="form-label" for="s-name">Название компании</label>
+          <input type="text" id="s-name" class="form-input" value={siteConfig.name} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-tagline">Слоган</label>
+          <input type="text" id="s-tagline" class="form-input" value={siteConfig.tagline} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-phone">Телефон</label>
+          <input type="tel" id="s-phone" class="form-input" value={siteConfig.phone} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-email">Email</label>
+          <input type="email" id="s-email" class="form-input" value={siteConfig.email} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-address">Адрес</label>
+          <input type="text" id="s-address" class="form-input" value={siteConfig.address} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-telegram">Telegram</label>
+          <input type="url" id="s-telegram" class="form-input" value={siteConfig.telegram} />
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="settings-section-title">Аналитика</h2>
+      <div class="settings-grid">
+        <div class="form-field">
+          <label class="form-label" for="s-plausible">Plausible Domain</label>
+          <input type="text" id="s-plausible" class="form-input" placeholder="example.ru" value={siteConfig.integrations.plausibleDomain} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-metrika">Яндекс.Метрика ID</label>
+          <input type="text" id="s-metrika" class="form-input" placeholder="12345678" value={siteConfig.integrations.yandexMetrikaId} />
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-ga">Google Analytics ID</label>
+          <input type="text" id="s-ga" class="form-input" placeholder="G-XXXXXXXXXX" value={siteConfig.integrations.googleAnalyticsId} />
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-section">
+      <h2 class="settings-section-title">Цвета</h2>
+      <div class="settings-grid">
+        <div class="form-field">
+          <label class="form-label" for="s-primary">Основной цвет</label>
+          <div class="color-input-wrap">
+            <input type="color" id="s-primary-picker" value={siteConfig.colors.primary} />
+            <input type="text" id="s-primary" class="form-input" value={siteConfig.colors.primary} />
+          </div>
+        </div>
+        <div class="form-field">
+          <label class="form-label" for="s-primary-hover">Hover цвет</label>
+          <div class="color-input-wrap">
+            <input type="color" id="s-primary-hover-picker" value={siteConfig.colors.primaryHover} />
+            <input type="text" id="s-primary-hover" class="form-input" value={siteConfig.colors.primaryHover} />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-note">
+      <p>
+        Эти настройки изменяют только локальный вид. Для сохранения обновите файл <code>site.config.ts</code>.
+      </p>
+    </div>
+
+    <div class="settings-actions">
+      <button type="submit" class="btn btn-primary">Сохранить (предпросмотр)</button>
+    </div>
+  </form>
+</AdminLayout>
+
+<style>
+  .settings-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-10);
+    max-width: 700px;
+  }
+
+  .settings-section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .settings-section-title {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .settings-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .color-input-wrap {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .color-input-wrap input[type="color"] {
+    width: 40px;
+    height: 40px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    padding: 2px;
+    background: transparent;
+    flex-shrink: 0;
+  }
+
+  .settings-note {
+    background-color: var(--color-surface-2);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .settings-note code {
+    background-color: var(--color-surface-offset);
+    padding: 2px 6px;
+    border-radius: var(--radius-sm);
+  }
+
+  .settings-actions {
+    display: flex;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 640px) {
+    .settings-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  // Sync color pickers with text inputs
+  const primaryPicker = document.getElementById('s-primary-picker') as HTMLInputElement;
+  const primaryInput = document.getElementById('s-primary') as HTMLInputElement;
+  const hoverPicker = document.getElementById('s-primary-hover-picker') as HTMLInputElement;
+  const hoverInput = document.getElementById('s-primary-hover') as HTMLInputElement;
+
+  primaryPicker?.addEventListener('input', () => {
+    if (primaryInput) primaryInput.value = primaryPicker.value;
+    document.documentElement.style.setProperty('--color-primary', primaryPicker.value);
+  });
+
+  hoverPicker?.addEventListener('input', () => {
+    if (hoverInput) hoverInput.value = hoverPicker.value;
+    document.documentElement.style.setProperty('--color-primary-hover', hoverPicker.value);
+  });
+
+  document.getElementById('settings-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // Live preview only — changes go to site.config.ts
+    alert('Предпросмотр применён. Для сохранения обновите site.config.ts вручную.');
+  });
+</script>

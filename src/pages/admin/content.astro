@@ -1,0 +1,109 @@
+---
+import AdminLayout from '../../components/layout/AdminLayout.astro';
+
+export const prerender = false;
+
+const sections = [
+  { name: 'Записи блога', href: '/keystatic/collections/posts', icon: '📝', desc: 'Создавайте и редактируйте статьи для блога' },
+  { name: 'Услуги', href: '/keystatic/collections/services', icon: '⚙️', desc: 'Управляйте каталогом услуг и ценами' },
+  { name: 'Кейсы', href: '/keystatic/collections/cases', icon: '🖼️', desc: 'Добавляйте работы в портфолио' },
+  { name: 'FAQ', href: '/keystatic/collections/faq', icon: '❓', desc: 'Вопросы и ответы для посетителей' },
+  { name: 'Главная страница', href: '/keystatic/singletons/home', icon: '🏠', desc: 'Настройте хиро, фичи и статистику' },
+  { name: 'О компании', href: '/keystatic/singletons/about', icon: '👥', desc: 'Заголовок, команда, ценности' },
+];
+---
+
+<AdminLayout title="Контент" currentPage="/admin/content">
+  <div class="content-grid">
+    {sections.map((section) => (
+      <a href={section.href} class="content-card card">
+        <div class="content-card-icon" aria-hidden="true">{section.icon}</div>
+        <div>
+          <h3 class="content-card-name">{section.name}</h3>
+          <p class="content-card-desc">{section.desc}</p>
+        </div>
+        <span class="content-card-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </div>
+
+  <div class="keystatic-link-box">
+    <p>Управление контентом осуществляется через Keystatic CMS.</p>
+    <a href="/keystatic" class="btn btn-primary" target="_blank" rel="noopener">
+      Открыть Keystatic CMS ↗
+    </a>
+  </div>
+</AdminLayout>
+
+<style>
+  .content-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .content-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    text-decoration: none;
+    color: inherit;
+    transition:
+      box-shadow var(--transition-interactive),
+      transform var(--transition-interactive),
+      border-color var(--transition-interactive);
+  }
+
+  .content-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .content-card-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+
+  .content-card-name {
+    font-size: var(--text-base);
+    font-weight: 600;
+    margin-bottom: var(--space-1);
+    color: var(--color-text);
+  }
+
+  .content-card-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .content-card-arrow {
+    margin-left: auto;
+    color: var(--color-text-faint);
+    font-size: var(--text-lg);
+    flex-shrink: 0;
+    transition: transform var(--transition-interactive), color var(--transition-interactive);
+  }
+
+  .content-card:hover .content-card-arrow {
+    transform: translateX(4px);
+    color: var(--color-primary);
+  }
+
+  .keystatic-link-box {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    flex-wrap: wrap;
+  }
+
+  .keystatic-link-box p {
+    color: var(--color-text-muted);
+    font-size: var(--text-base);
+  }
+</style>

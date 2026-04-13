@@ -1,0 +1,183 @@
+---
+import AdminLayout from '../../components/layout/AdminLayout.astro';
+
+export const prerender = false;
+
+// Placeholder tickets
+const tickets = [
+  { id: '1', type: 'bug', title: 'Форма не отправляется на Safari', status: 'новый', createdAt: '2025-10-01' },
+  { id: '2', type: 'edit', title: 'Обновить контактный телефон', status: 'в работе', createdAt: '2025-09-28' },
+  { id: '3', type: 'question', title: 'Как добавить новую страницу?', status: 'решён', createdAt: '2025-09-20' },
+];
+
+const statusColor: Record<string, string> = {
+  'новый': 'badge-error',
+  'в работе': 'badge-warning',
+  'решён': 'badge-success',
+};
+
+const typeLabel: Record<string, string> = {
+  bug: '🐛 Баг',
+  edit: '✏️ Правка',
+  question: '❓ Вопрос',
+  module: '🧩 Модуль',
+};
+---
+
+<AdminLayout title="Тикеты" currentPage="/admin/tickets">
+  <div class="tickets-header">
+    <h2 class="section-title">Тикеты поддержки</h2>
+    <button class="btn btn-primary" id="new-ticket-btn">+ Новый тикет</button>
+  </div>
+
+  <!-- Create form (hidden by default) -->
+  <form class="ticket-form card" id="ticket-form" hidden>
+    <h3>Новый тикет</h3>
+    <div class="form-row-2">
+      <div class="form-field">
+        <label class="form-label" for="ticket-type">Тип</label>
+        <select id="ticket-type" class="form-input" name="type">
+          <option value="bug">🐛 Баг</option>
+          <option value="edit">✏️ Правка</option>
+          <option value="question">❓ Вопрос</option>
+          <option value="module">🧩 Модуль</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label class="form-label" for="ticket-title">Заголовок</label>
+        <input type="text" id="ticket-title" class="form-input" placeholder="Коротко о задаче" required />
+      </div>
+    </div>
+    <div class="form-field">
+      <label class="form-label" for="ticket-desc">Описание</label>
+      <textarea id="ticket-desc" class="form-input" rows="3" placeholder="Подробности..."></textarea>
+    </div>
+    <div class="ticket-form-footer">
+      <button type="submit" class="btn btn-primary">Создать</button>
+      <button type="button" class="btn btn-ghost" id="cancel-ticket-btn">Отмена</button>
+    </div>
+  </form>
+
+  <!-- Tickets table -->
+  <div class="tickets-table-wrap">
+    <table class="tickets-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Тип</th>
+          <th>Заголовок</th>
+          <th>Статус</th>
+          <th>Дата</th>
+        </tr>
+      </thead>
+      <tbody>
+        {tickets.map((t) => (
+          <tr>
+            <td class="ticket-id">#{t.id}</td>
+            <td>{typeLabel[t.type] ?? t.type}</td>
+            <td class="ticket-title">{t.title}</td>
+            <td><span class:list={['badge', statusColor[t.status] ?? 'badge-primary']}>{t.status}</span></td>
+            <td class="ticket-date">{new Date(t.createdAt).toLocaleDateString('ru-RU')}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</AdminLayout>
+
+<style>
+  .tickets-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+    gap: var(--space-4);
+  }
+
+  .section-title {
+    font-size: var(--text-2xl);
+    font-weight: 700;
+  }
+
+  .ticket-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-bottom: var(--space-6);
+    max-width: 600px;
+  }
+
+  .ticket-form h3 {
+    font-size: var(--text-xl);
+    margin-bottom: var(--space-2);
+  }
+
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
+  .ticket-form-footer {
+    display: flex;
+    gap: var(--space-3);
+  }
+
+  .tickets-table-wrap {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+
+  .tickets-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--text-sm);
+  }
+
+  .tickets-table th {
+    text-align: left;
+    padding: var(--space-3) var(--space-4);
+    font-size: var(--text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-faint);
+    font-weight: 600;
+    background-color: var(--color-surface-2);
+    border-bottom: 1px solid var(--color-divider);
+  }
+
+  .tickets-table td {
+    padding: var(--space-4) var(--space-4);
+    border-bottom: 1px solid var(--color-divider);
+    color: var(--color-text-muted);
+    vertical-align: middle;
+  }
+
+  .tickets-table tr:last-child td { border-bottom: none; }
+  .tickets-table tr:hover td { background-color: var(--color-surface-2); }
+
+  .ticket-id { color: var(--color-text-faint); font-size: var(--text-xs); }
+  .ticket-title { font-weight: 500; color: var(--color-text); }
+  .ticket-date { color: var(--color-text-faint); white-space: nowrap; }
+
+  @media (max-width: 640px) {
+    .form-row-2 { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  const newBtn = document.getElementById('new-ticket-btn');
+  const cancelBtn = document.getElementById('cancel-ticket-btn');
+  const form = document.getElementById('ticket-form');
+
+  newBtn?.addEventListener('click', () => { if (form) form.hidden = false; });
+  cancelBtn?.addEventListener('click', () => { if (form) form.hidden = true; });
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    // TODO: POST to API when DB is connected
+    if (form) form.hidden = true;
+  });
+</script>

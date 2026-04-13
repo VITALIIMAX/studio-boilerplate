@@ -1,0 +1,168 @@
+---
+interface Case {
+  slug: string;
+  name: string;
+  niche: string;
+  image: string;
+  result: string;
+}
+
+interface Props {
+  heading?: string;
+  cases: Case[];
+}
+
+const { heading = 'Наши проекты', cases } = Astro.props;
+
+// Get unique niches for filtering
+const niches = ['Все', ...Array.from(new Set(cases.map((c) => c.niche)))];
+const activeNiche = Astro.url.searchParams.get('niche') ?? 'Все';
+const filtered = activeNiche === 'Все'
+  ? cases
+  : cases.filter((c) => c.niche === activeNiche);
+---
+
+<section class="cases">
+  <div class="container">
+    <div class="section-header">
+      <h2>{heading}</h2>
+    </div>
+
+    <!-- Niche filter -->
+    <div class="cases-filters" role="group" aria-label="Фильтр по нише">
+      {niches.map((niche) => (
+        <a
+          href={niche === 'Все' ? '/#cases' : `?niche=${encodeURIComponent(niche)}#cases`}
+          class:list={['filter-btn', { 'filter-btn--active': niche === activeNiche }]}
+          aria-pressed={niche === activeNiche ? 'true' : 'false'}
+        >
+          {niche}
+        </a>
+      ))}
+    </div>
+
+    <div class="cases-grid">
+      {filtered.map((project) => (
+        <a href={`/cases/${project.slug}`} class="case-card">
+          <div class="case-card-image">
+            <img
+              src={project.image}
+              alt={project.name}
+              loading="lazy"
+              width="600"
+              height="400"
+            />
+            <span class="case-card-niche badge badge-primary">{project.niche}</span>
+          </div>
+          <div class="case-card-body">
+            <h3 class="case-card-name">{project.name}</h3>
+            <p class="case-card-result">{project.result}</p>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: var(--space-8);
+  }
+
+  .cases-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-10);
+  }
+
+  .filter-btn {
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    color: var(--color-text-muted);
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-border);
+    text-decoration: none;
+    transition:
+      color var(--transition-interactive),
+      background-color var(--transition-interactive),
+      border-color var(--transition-interactive);
+  }
+
+  .filter-btn:hover,
+  .filter-btn--active {
+    background-color: var(--color-primary-highlight);
+    color: var(--color-primary);
+    border-color: var(--color-primary);
+  }
+
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: var(--space-6);
+  }
+
+  .case-card {
+    text-decoration: none;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    transition:
+      box-shadow var(--transition-interactive),
+      transform var(--transition-interactive);
+  }
+
+  .case-card:hover {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-2px);
+  }
+
+  .case-card-image {
+    position: relative;
+    aspect-ratio: 3/2;
+    overflow: hidden;
+    background-color: var(--color-surface-2);
+  }
+
+  .case-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-interactive);
+  }
+
+  .case-card:hover .case-card-image img {
+    transform: scale(1.04);
+  }
+
+  .case-card-niche {
+    position: absolute;
+    top: var(--space-3);
+    left: var(--space-3);
+  }
+
+  .case-card-body {
+    padding: var(--space-5);
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .case-card-name {
+    font-size: var(--text-xl);
+    color: var(--color-text);
+  }
+
+  .case-card-result {
+    color: var(--color-primary);
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+</style>

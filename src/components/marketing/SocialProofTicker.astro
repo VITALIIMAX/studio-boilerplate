@@ -1,0 +1,138 @@
+---
+import { isEnabled } from '../../lib/features';
+
+if (!isEnabled('socialProof')) return;
+
+const messages = [
+  { name: 'Александр из Москвы', text: 'оставил заявку на разработку сайта', time: '2 мин назад' },
+  { name: 'Елена из Санкт-Петербурга', text: 'заказала редизайн интернет-магазина', time: '5 мин назад' },
+  { name: 'Дмитрий из Екатеринбурга', text: 'запросил коммерческое предложение', time: '8 мин назад' },
+  { name: 'Ольга из Казани', text: 'заказала создание лендинга', time: '12 мин назад' },
+  { name: 'Сергей из Новосибирска', text: 'оставил заявку на SEO-продвижение', time: '15 мин назад' },
+];
+---
+
+<div
+  class="social-proof"
+  id="social-proof"
+  role="status"
+  aria-live="polite"
+  aria-atomic="true"
+  aria-label="Недавняя активность"
+>
+  <div class="social-proof-inner" id="social-proof-inner">
+    <span class="social-proof-dot" aria-hidden="true"></span>
+    <div class="social-proof-text">
+      <strong id="sp-name"></strong>
+      <span id="sp-text"></span>
+    </div>
+    <span class="social-proof-time" id="sp-time"></span>
+  </div>
+</div>
+
+<style>
+  .social-proof {
+    position: fixed;
+    bottom: var(--space-6);
+    left: var(--space-6);
+    z-index: 500;
+    pointer-events: none;
+  }
+
+  .social-proof-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-4) var(--space-5);
+    box-shadow: var(--shadow-lg);
+    max-width: 320px;
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 400ms ease,
+      transform 400ms ease;
+  }
+
+  .social-proof-inner.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .social-proof-dot {
+    display: block;
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-full);
+    background-color: var(--color-success);
+    flex-shrink: 0;
+    margin-top: 6px;
+  }
+
+  .social-proof-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: var(--text-sm);
+    color: var(--color-text);
+    flex: 1;
+  }
+
+  .social-proof-text strong {
+    font-weight: 600;
+  }
+
+  .social-proof-time {
+    font-size: var(--text-xs);
+    color: var(--color-text-faint);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  @media (max-width: 480px) {
+    .social-proof {
+      bottom: var(--space-4);
+      left: var(--space-4);
+      right: var(--space-4);
+    }
+
+    .social-proof-inner {
+      max-width: 100%;
+    }
+  }
+</style>
+
+<script define:vars={{ messages }}>
+  const SHOW_DURATION = 4000;
+  const CYCLE_INTERVAL = 8000;
+
+  const inner = document.getElementById('social-proof-inner');
+  const nameEl = document.getElementById('sp-name');
+  const textEl = document.getElementById('sp-text');
+  const timeEl = document.getElementById('sp-time');
+
+  if (inner && nameEl && textEl && timeEl) {
+    let index = 0;
+
+    function showMessage() {
+      const msg = messages[index % messages.length];
+      nameEl.textContent = msg.name + ' ';
+      textEl.textContent = msg.text;
+      timeEl.textContent = msg.time;
+      inner.classList.add('is-visible');
+
+      setTimeout(() => {
+        inner.classList.remove('is-visible');
+        index++;
+      }, SHOW_DURATION);
+    }
+
+    // First show after 3s
+    setTimeout(() => {
+      showMessage();
+      setInterval(showMessage, CYCLE_INTERVAL);
+    }, 3000);
+  }
+</script>

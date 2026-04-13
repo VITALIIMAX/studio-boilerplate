@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../components/layout/BaseLayout.astro';
+import Hero from '../components/sections/Hero.astro';
+import Features from '../components/sections/Features.astro';
+import Services from '../components/sections/Services.astro';
+import Cases from '../components/sections/Cases.astro';
+import Stats from '../components/sections/Stats.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import FAQ from '../components/sections/FAQ.astro';
+import CTABanner from '../components/sections/CTABanner.astro';
+import ContactForm from '../components/sections/ContactForm.astro';
+import QuizForm from '../components/marketing/QuizForm.astro';
+import ExitPopup from '../components/marketing/ExitPopup.astro';
+import SocialProofTicker from '../components/marketing/SocialProofTicker.astro';
+import { siteConfig } from '../../site.config';
+
+const features = [
+  { icon: '🚀', title: 'Быстрый запуск', description: 'Запускаем проекты за 2-4 недели без лишней бюрократии и затянутых согласований.' },
+  { icon: '🎯', title: 'Результат, а не процесс', description: 'Фокусируемся на ваших бизнес-метриках: конверсия, трафик, продажи.' },
+  { icon: '🔒', title: 'Надёжность', description: 'SLA 99.9%, ежедневные бэкапы, мониторинг 24/7 и быстрая поддержка.' },
+  { icon: '📱', title: 'Mobile-first дизайн', description: 'Все проекты адаптированы для мобильных устройств с первого пикселя.' },
+  { icon: '📈', title: 'SEO с нуля', description: 'Технический SEO встроен в архитектуру — не добавляем потом, а строим сразу.' },
+];
+
+const services = [
+  { slug: 'landing', name: 'Лендинг', description: 'Продающая страница для продукта или услуги с высокой конверсией.', price: '30 000', icon: '📄' },
+  { slug: 'corporate', name: 'Корпоративный сайт', description: 'Многостраничный сайт компании с CMS и удобным управлением.', price: '80 000', icon: '🏢' },
+  { slug: 'ecommerce', name: 'Интернет-магазин', description: 'Полноценный магазин с корзиной, оплатой и управлением товарами.', price: '150 000', icon: '🛒' },
+  { slug: 'webapp', name: 'Веб-приложение', description: 'Сложные интерактивные сервисы и SaaS-продукты под ключ.', price: '200 000', icon: '⚙️' },
+];
+
+const cases = [
+  { slug: 'case-1', name: 'Redwood Furniture', niche: 'E-commerce', image: '/placeholder-case.jpg', result: '+240% конверсия за 3 месяца' },
+  { slug: 'case-2', name: 'MedClinic Online', niche: 'Медицина', image: '/placeholder-case.jpg', result: '+180% заявок из органики' },
+  { slug: 'case-3', name: 'FastLogistic', niche: 'Логистика', image: '/placeholder-case.jpg', result: 'Запуск за 18 дней' },
+];
+
+const stats = [
+  { value: '127', label: 'Проектов запущено', suffix: '+' },
+  { value: '4.9', label: 'Средняя оценка клиентов', suffix: '/5' },
+  { value: '6', label: 'Лет на рынке', suffix: '+' },
+  { value: '98', label: 'Клиентов возвращаются', suffix: '%' },
+];
+
+const testimonials = [
+  { name: 'Анна Петрова', company: 'CEO, Redwood Furniture', text: 'Команда превзошла все ожидания. Сайт запустили в срок, конверсия выросла в 3 раза уже в первый месяц.', rating: 5 as const },
+  { name: 'Дмитрий Кузнецов', company: 'Директор, MedClinic', text: 'Профессиональный подход, чёткое ТЗ, никаких сюрпризов в конце. Работаем уже 2 года.', rating: 5 as const },
+  { name: 'Светлана Морозова', company: 'Маркетолог, FastLogistic', text: 'Адаптировали сложную логику под наш бизнес. Разработчики вникли в детали и предложили лучшие решения.', rating: 5 as const },
+];
+
+const faqItems = [
+  { question: 'Сколько стоит создание сайта?', answer: 'Стоимость зависит от сложности проекта. Лендинг — от 30 000 ₽, корпоративный сайт — от 80 000 ₽, интернет-магазин — от 150 000 ₽. Точную цену рассчитаем после брифинга.' },
+  { question: 'Как долго делается сайт?', answer: 'Лендинг — 1-2 недели, корпоративный сайт — 3-5 недель, интернет-магазин — 6-10 недель. Сроки зависят от сложности и скорости согласований.' },
+  { question: 'Что входит в поддержку сайта?', answer: 'Технический мониторинг, обновление компонентов, резервное копирование, SSL, до 2 часов правок в месяц. Дополнительные работы — по договору.' },
+  { question: 'Делаете ли вы SEO-продвижение?', answer: 'Да. Технический SEO включён в разработку. Для контентного продвижения — отдельный пакет услуг.' },
+];
+---
+
+<BaseLayout title={siteConfig.name} description={siteConfig.description}>
+  <Hero
+    headline="Создаём сайты, которые продают"
+    subheadline="Разрабатываем корпоративные сайты, лендинги и веб-приложения для бизнеса. Под ключ — от стратегии до запуска."
+    ctaText="Обсудить проект"
+    ctaHref="/contacts"
+    secondaryText="Наши работы"
+    secondaryHref="/#cases"
+  />
+
+  <Features
+    heading="Почему выбирают нас"
+    subheading="Работаем быстро, прозрачно и с фокусом на результат"
+    features={features}
+  />
+
+  <Services heading="Что мы делаем" services={services} />
+
+  <Stats stats={stats} />
+
+  <Cases heading="Наши проекты" cases={cases} />
+
+  <Testimonials testimonials={testimonials} />
+
+  <QuizForm />
+
+  <FAQ items={faqItems} />
+
+  <CTABanner
+    heading="Готовы начать проект?"
+    subheading="Оставьте заявку и мы свяжемся с вами в течение часа в рабочее время."
+    ctaText="Оставить заявку"
+    ctaHref="/contacts"
+  />
+
+  <ContactForm />
+
+  <ExitPopup
+    headline="Подождите!"
+    offerText="Оставьте номер телефона и получите бесплатный аудит вашего сайта."
+    ctaText="Получить аудит"
+  />
+
+  <SocialProofTicker />
+</BaseLayout>

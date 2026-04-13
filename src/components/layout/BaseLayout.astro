@@ -1,0 +1,130 @@
+---
+import { siteConfig } from '../../../site.config';
+import { isEnabled } from '../../lib/features';
+import SEO from '../SEO.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import '../../styles/tokens.css';
+import '../../styles/base.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, ogImage, noindex, jsonLd } = Astro.props;
+const { colors } = siteConfig;
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- Fontshare CDN -->
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=cabinet-grotesk@400,500,700,800&display=swap"
+    />
+
+    <!-- Dynamic color overrides from siteConfig -->
+    <style>
+      :root {
+        --color-primary: {colors.primary};
+        --color-primary-hover: {colors.primaryHover};
+        --font-display: {colors.fontDisplay};
+        --font-body: {colors.fontBody};
+      }
+    </style>
+
+    <SEO
+      title={title}
+      description={description}
+      ogImage={ogImage}
+      noindex={noindex}
+      jsonLd={jsonLd}
+    />
+
+    <!-- Plausible Analytics -->
+    {isEnabled('plausibleAnalytics') && siteConfig.integrations.plausibleDomain && (
+      <script
+        defer
+        data-domain={siteConfig.integrations.plausibleDomain}
+        src="https://plausible.io/js/script.js"
+      />
+    )}
+
+    <!-- Yandex.Metrika -->
+    {isEnabled('yandexMetrika') && siteConfig.integrations.yandexMetrikaId && (
+      <script
+        set:html={`
+          (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+          m[i].l=1*new Date();
+          for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+          k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+          (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+          ym(${siteConfig.integrations.yandexMetrikaId}, "init", {
+            clickmap:true, trackLinks:true, accurateTrackBounce:true
+          });
+        `}
+      />
+    )}
+
+    <!-- Google Analytics -->
+    {isEnabled('googleAnalytics') && siteConfig.integrations.googleAnalyticsId && (
+      <>
+        <script
+          async
+          src={`https://www.googletagmanager.com/gtag/js?id=${siteConfig.integrations.googleAnalyticsId}`}
+        />
+        <script
+          set:html={`
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', '${siteConfig.integrations.googleAnalyticsId}');
+          `}
+        />
+      </>
+    )}
+
+    <!-- Dark mode: set theme before paint to avoid flash -->
+    <script is:inline>
+      (function () {
+        var stored = null;
+        try { stored = localStorage.getItem('theme'); } catch(e) {}
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        var theme = stored || (prefersDark ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
+  </head>
+
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+
+    <!-- Dark mode toggle handler -->
+    {isEnabled('darkMode') && (
+      <script is:inline>
+        document.addEventListener('click', function (e) {
+          var btn = e.target.closest('[data-theme-toggle]');
+          if (!btn) return;
+          var current = document.documentElement.getAttribute('data-theme');
+          var next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          try { localStorage.setItem('theme', next); } catch(ex) {}
+        });
+      </script>
+    )}
+  </body>
+</html>
