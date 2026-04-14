@@ -44,19 +44,19 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'Студия',
-  tagline: 'Создаём сайты, которые работают',
+  name: 'FinTrack',
+  tagline: 'Портфель под контролем',
   description:
-    'Профессиональная разработка сайтов и цифровых продуктов. Дизайн, разработка, SEO.',
-  url: process.env.PUBLIC_SITE_URL ?? 'https://example.ru',
+    'Дневник инвестора с ИИ-ассистентом. Собирайте акции и крипту в одном приложении — получайте умную аналитику каждый день.',
+  url: process.env.PUBLIC_SITE_URL ?? 'https://fintrack.app',
   logo: '/logo.svg',
   phone: '+7 (999) 000-00-00',
-  email: 'hello@example.ru',
+  email: 'hello@fintrack.app',
   address: 'Москва, Россия',
-  telegram: 'https://t.me/example',
+  telegram: 'https://t.me/fintrack_app',
   colors: {
-    primary: '#01696f',
-    primaryHover: '#0c4e54',
+    primary: '#2563eb',
+    primaryHover: '#1d4ed8',
     fontDisplay: "'Cabinet Grotesk', sans-serif",
     fontBody: "'Satoshi', sans-serif",
   },
@@ -65,10 +65,10 @@ export const siteConfig: SiteConfig = {
   features: {
     blog: false,
     darkMode: true,
-    quiz: false,
-    exitPopup: false,
-    socialProof: false,
-    countdown: false,
+    quiz: true,
+    exitPopup: true,
+    socialProof: true,
+    countdown: true,
     clientDashboard: false,
     plausibleAnalytics: false,
     telegramBot: true,
@@ -84,7 +84,7 @@ export const siteConfig: SiteConfig = {
     googleAnalyticsId: process.env.GOOGLE_ANALYTICS_ID ?? '',
   },
   seo: {
-    ogImage: '/og-default.jpg',
-    jsonLdType: 'LocalBusiness',
+    ogImage: '/og-fintrack.jpg',
+    jsonLdType: 'Organization',
   },
 };

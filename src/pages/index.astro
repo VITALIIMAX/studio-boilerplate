@@ -2,102 +2,413 @@
 import BaseLayout from '../components/layout/BaseLayout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Features from '../components/sections/Features.astro';
-import Services from '../components/sections/Services.astro';
-import Cases from '../components/sections/Cases.astro';
 import Stats from '../components/sections/Stats.astro';
-import Testimonials from '../components/sections/Testimonials.astro';
 import FAQ from '../components/sections/FAQ.astro';
 import CTABanner from '../components/sections/CTABanner.astro';
 import ContactForm from '../components/sections/ContactForm.astro';
 import QuizForm from '../components/marketing/QuizForm.astro';
 import ExitPopup from '../components/marketing/ExitPopup.astro';
 import SocialProofTicker from '../components/marketing/SocialProofTicker.astro';
+import CountdownTimer from '../components/marketing/CountdownTimer.astro';
 import { siteConfig } from '../../site.config';
 
 const features = [
-  { icon: '🚀', title: 'Быстрый запуск', description: 'Запускаем проекты за 2-4 недели без лишней бюрократии и затянутых согласований.' },
-  { icon: '🎯', title: 'Результат, а не процесс', description: 'Фокусируемся на ваших бизнес-метриках: конверсия, трафик, продажи.' },
-  { icon: '🔒', title: 'Надёжность', description: 'SLA 99.9%, ежедневные бэкапы, мониторинг 24/7 и быстрая поддержка.' },
-  { icon: '📱', title: 'Mobile-first дизайн', description: 'Все проекты адаптированы для мобильных устройств с первого пикселя.' },
-  { icon: '📈', title: 'SEO с нуля', description: 'Технический SEO встроен в архитектуру — не добавляем потом, а строим сразу.' },
-];
-
-const services = [
-  { slug: 'landing', name: 'Лендинг', description: 'Продающая страница для продукта или услуги с высокой конверсией.', price: '30 000', icon: '📄' },
-  { slug: 'corporate', name: 'Корпоративный сайт', description: 'Многостраничный сайт компании с CMS и удобным управлением.', price: '80 000', icon: '🏢' },
-  { slug: 'ecommerce', name: 'Интернет-магазин', description: 'Полноценный магазин с корзиной, оплатой и управлением товарами.', price: '150 000', icon: '🛒' },
-  { slug: 'webapp', name: 'Веб-приложение', description: 'Сложные интерактивные сервисы и SaaS-продукты под ключ.', price: '200 000', icon: '⚙️' },
-];
-
-const cases = [
-  { slug: 'case-1', name: 'Redwood Furniture', niche: 'E-commerce', image: '/placeholder-case.jpg', result: '+240% конверсия за 3 месяца' },
-  { slug: 'case-2', name: 'MedClinic Online', niche: 'Медицина', image: '/placeholder-case.jpg', result: '+180% заявок из органики' },
-  { slug: 'case-3', name: 'FastLogistic', niche: 'Логистика', image: '/placeholder-case.jpg', result: 'Запуск за 18 дней' },
+  {
+    icon: '📊',
+    title: 'Единый портфель',
+    description: 'Акции МосБиржи и крипта с разных бирж — в одном экране. Никакого ручного ввода.',
+  },
+  {
+    icon: '🤖',
+    title: 'ИИ-ассистент',
+    description: 'Задайте вопрос по своим позициям на русском. Ассистент знает ваш портфель и отвечает по делу.',
+  },
+  {
+    icon: '📈',
+    title: 'Авто-сводки',
+    description: 'Ежедневные и еженедельные отчёты: прибыль, просадки, изменения. Всё без вашего участия.',
+  },
+  {
+    icon: '🔗',
+    title: 'Интеграция Bybit',
+    description: 'Синхронизация баланса и позиций без ручного ввода. Подключили API — данные обновляются сами.',
+  },
+  {
+    icon: '📱',
+    title: 'PWA + Telegram',
+    description: 'Работает в браузере на любом устройстве и как Telegram Mini App — удобно там, где вы уже есть.',
+  },
+  {
+    icon: '🔒',
+    title: 'Безопасность',
+    description: 'API только на чтение. Биржа не может исполнять ордера. Ваши активы под вашим контролем.',
+  },
 ];
 
 const stats = [
-  { value: '127', label: 'Проектов запущено', suffix: '+' },
-  { value: '4.9', label: 'Средняя оценка клиентов', suffix: '/5' },
-  { value: '6', label: 'Лет на рынке', suffix: '+' },
-  { value: '98', label: 'Клиентов возвращаются', suffix: '%' },
-];
-
-const testimonials = [
-  { name: 'Анна Петрова', company: 'CEO, Redwood Furniture', text: 'Команда превзошла все ожидания. Сайт запустили в срок, конверсия выросла в 3 раза уже в первый месяц.', rating: 5 as const },
-  { name: 'Дмитрий Кузнецов', company: 'Директор, MedClinic', text: 'Профессиональный подход, чёткое ТЗ, никаких сюрпризов в конце. Работаем уже 2 года.', rating: 5 as const },
-  { name: 'Светлана Морозова', company: 'Маркетолог, FastLogistic', text: 'Адаптировали сложную логику под наш бизнес. Разработчики вникли в детали и предложили лучшие решения.', rating: 5 as const },
+  { value: '40', label: 'млн брокерских счетов в России', suffix: '+' },
+  { value: '13', label: 'млн владельцев криптовалюты', suffix: ' млн' },
+  { value: '4', label: 'млн адресуемой аудитории', suffix: '–6 млн' },
+  { value: '799', label: '₽/мес — полный доступ', suffix: '' },
 ];
 
 const faqItems = [
-  { question: 'Сколько стоит создание сайта?', answer: 'Стоимость зависит от сложности проекта. Лендинг — от 30 000 ₽, корпоративный сайт — от 80 000 ₽, интернет-магазин — от 150 000 ₽. Точную цену рассчитаем после брифинга.' },
-  { question: 'Как долго делается сайт?', answer: 'Лендинг — 1-2 недели, корпоративный сайт — 3-5 недель, интернет-магазин — 6-10 недель. Сроки зависят от сложности и скорости согласований.' },
-  { question: 'Что входит в поддержку сайта?', answer: 'Технический мониторинг, обновление компонентов, резервное копирование, SSL, до 2 часов правок в месяц. Дополнительные работы — по договору.' },
-  { question: 'Делаете ли вы SEO-продвижение?', answer: 'Да. Технический SEO включён в разработку. Для контентного продвижения — отдельный пакет услуг.' },
+  {
+    question: 'Это безопасно? Как вы работаете с биржами?',
+    answer: 'Мы подключаемся только через read-only API ключи — FinTrack не может совершать сделки от вашего имени. Ключи хранятся в зашифрованном виде. Данные о ваших позициях не передаются третьим лицам.',
+  },
+  {
+    question: 'Какие биржи и брокеры поддерживаются?',
+    answer: 'На старте: Bybit (крипта) и акции МосБиржи через мануальный импорт. В ближайших обновлениях: Binance, OKX, автоматический импорт от Тинькофф Инвестиций и БКС.',
+  },
+  {
+    question: 'Чем FinTrack лучше Excel-таблицы?',
+    answer: 'Excel не обновляется сам. Вы тратите время на актуализацию данных, а не на анализ. FinTrack синхронизирует позиции автоматически, считает P&L в реальном времени и добавляет ИИ-аналитику — это то, что Excel не умеет никогда.',
+  },
+  {
+    question: 'Что умеет ИИ-ассистент?',
+    answer: 'Ассистент видит ваш реальный портфель и отвечает на вопросы: «Что потянуло вниз сегодня?», «Какая доля в крипте?», «Объясни движение BTC за неделю». Это не ChatGPT общего назначения — он работает в контексте ваших данных.',
+  },
+  {
+    question: 'Можно попробовать бесплатно?',
+    answer: 'Да. Бесплатный план: до 3 активов, еженедельные сводки, без ИИ-чата. Без ввода карты. Просто зарегистрируйтесь и начните — апгрейд в любое время.',
+  },
 ];
+
+// Early access deadline: 30 days from now
+const deadline = new Date();
+deadline.setDate(deadline.getDate() + 30);
+const targetDate = deadline.toISOString();
 ---
 
-<BaseLayout title={siteConfig.name} description={siteConfig.description}>
+<BaseLayout title={`${siteConfig.name} — ${siteConfig.tagline}`} description={siteConfig.description}>
   <Hero
-    headline="Создаём сайты, которые продают"
-    subheadline="Разрабатываем корпоративные сайты, лендинги и веб-приложения для бизнеса. Под ключ — от стратегии до запуска."
-    ctaText="Обсудить проект"
-    ctaHref="/contacts"
-    secondaryText="Наши работы"
-    secondaryHref="/#cases"
+    headline="Держите весь портфель под контролем"
+    subheadline="FinTrack собирает акции и крипту в одном приложении. ИИ анализирует портфель и отвечает на ваши вопросы — без Excel и копипасты."
+    ctaText="Получить ранний доступ"
+    ctaHref="#early-access"
+    secondaryText="Посмотреть тарифы"
+    secondaryHref="/pricing"
   />
 
+  <!-- Early access banner with countdown -->
+  <section class="early-access-banner" id="early-access">
+    <div class="container container--default">
+      <div class="early-access-inner">
+        <div class="early-access-text">
+          <div class="badge badge-primary">Ранний доступ</div>
+          <h2>Зафиксируйте льготную цену</h2>
+          <p>
+            Первые 500 пользователей получают тариф Про за <strong>499 ₽/мес</strong> вместо 799 ₽ —
+            навсегда. Акция действует до конца месяца.
+          </p>
+          <a href="#contact" class="btn btn-primary btn-lg">Получить доступ</a>
+        </div>
+        <div class="early-access-countdown">
+          <CountdownTimer
+            targetDate={targetDate}
+            heading="До конца акции:"
+            expiredText="Акция завершена"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
   <Features
-    heading="Почему выбирают нас"
-    subheading="Работаем быстро, прозрачно и с фокусом на результат"
+    heading="Всё, что нужно частному инвестору"
+    subheading="Собрали в одном месте то, что раньше требовало пяти приложений и Excel"
     features={features}
   />
 
-  <Services heading="Что мы делаем" services={services} />
+  <!-- Pricing preview -->
+  <section class="pricing-preview" id="pricing">
+    <div class="container container--default">
+      <div class="section-header">
+        <h2>Тарифы</h2>
+        <p>Начните бесплатно. Переходите на Про, когда будете готовы.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <!-- Free -->
+        <div class="pricing-card card">
+          <div class="pricing-card-header">
+            <p class="plan-name">Бесплатно</p>
+            <div class="plan-price">
+              <span class="price-amount">0 ₽</span>
+              <span class="price-period">/мес</span>
+            </div>
+          </div>
+          <ul class="plan-features" role="list">
+            <li><span class="feature-check" aria-hidden="true">✓</span> До 3 активов</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> Еженедельные сводки</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> Базовый портфель</li>
+            <li class="feature-disabled"><span aria-hidden="true">✗</span> ИИ-ассистент</li>
+            <li class="feature-disabled"><span aria-hidden="true">✗</span> Ежедневные отчёты</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="width:100%;justify-content:center">
+            Начать бесплатно
+          </a>
+        </div>
+
+        <!-- Pro (featured) -->
+        <div class="pricing-card pricing-card--featured card">
+          <div class="plan-badge">Популярный</div>
+          <div class="pricing-card-header">
+            <p class="plan-name">Про</p>
+            <div class="plan-price">
+              <span class="price-amount">799 ₽</span>
+              <span class="price-period">/мес</span>
+            </div>
+            <p class="plan-early-price">499 ₽/мес по раннему доступу</p>
+          </div>
+          <ul class="plan-features" role="list">
+            <li><span class="feature-check" aria-hidden="true">✓</span> До 100 активов</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> Ежедневные сводки</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> ИИ-ассистент</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> 150 диалогов/мес</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> Интеграция Bybit</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="width:100%;justify-content:center">
+            Попробовать Про
+          </a>
+        </div>
+
+        <!-- AI packs -->
+        <div class="pricing-card card">
+          <div class="pricing-card-header">
+            <p class="plan-name">Пакеты ИИ</p>
+            <div class="plan-price">
+              <span class="price-amount">от 99 ₽</span>
+            </div>
+          </div>
+          <ul class="plan-features" role="list">
+            <li><span class="feature-check" aria-hidden="true">✓</span> 50 диалогов — 99 ₽</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> 150 диалогов — 249 ₽</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> 400 диалогов — 499 ₽</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> Без подписки</li>
+            <li><span class="feature-check" aria-hidden="true">✓</span> Не сгорают</li>
+          </ul>
+          <a href="/pricing" class="btn btn-secondary" style="width:100%;justify-content:center">
+            Подробнее
+          </a>
+        </div>
+      </div>
+
+      <div class="pricing-cta">
+        <a href="/pricing" class="btn btn-secondary">Сравнить все тарифы →</a>
+      </div>
+    </div>
+  </section>
 
   <Stats stats={stats} />
 
-  <Cases heading="Наши проекты" cases={cases} />
-
-  <Testimonials testimonials={testimonials} />
-
-  <QuizForm />
+  <QuizForm heading="Какой тариф вам подходит?" />
 
   <FAQ items={faqItems} />
 
   <CTABanner
-    heading="Готовы начать проект?"
-    subheading="Оставьте заявку и мы свяжемся с вами в течение часа в рабочее время."
-    ctaText="Оставить заявку"
-    ctaHref="/contacts"
+    heading="Готовы взять портфель под контроль?"
+    subheading="Зарегистрируйтесь бесплатно — без карты, без обязательств. Апгрейд в любой момент."
+    ctaText="Получить ранний доступ"
+    ctaHref="#contact"
   />
 
   <ContactForm />
 
   <ExitPopup
     headline="Подождите!"
-    offerText="Оставьте номер телефона и получите бесплатный аудит вашего сайта."
-    ctaText="Получить аудит"
+    offerText="Оставьте email — пришлём персональную ссылку на ранний доступ и зафиксируем льготную цену."
+    ctaText="Зафиксировать цену"
   />
 
   <SocialProofTicker />
 </BaseLayout>
+
+<style>
+  .early-access-banner {
+    background: linear-gradient(135deg, var(--color-primary-highlight) 0%, var(--color-surface-2) 100%);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-16);
+  }
+
+  .early-access-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--space-16);
+    align-items: center;
+  }
+
+  .early-access-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+    max-width: 500px;
+  }
+
+  .early-access-text h2 {
+    font-size: var(--text-3xl);
+    margin: 0;
+  }
+
+  .early-access-text p {
+    color: var(--color-text-muted);
+    font-size: var(--text-lg);
+    line-height: 1.6;
+  }
+
+  .early-access-countdown {
+    flex-shrink: 0;
+  }
+
+  /* Pricing */
+  .pricing-preview {
+    padding-block: var(--space-24);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-12);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .section-header p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+  }
+
+  .pricing-card {
+    position: relative;
+    padding: var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+  }
+
+  .pricing-card--featured {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-lg);
+    transform: scale(1.02);
+  }
+
+  .plan-badge {
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: var(--color-primary);
+    color: var(--color-text-inverse);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: var(--space-1) var(--space-4);
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .pricing-card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .plan-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: var(--text-lg);
+    color: var(--color-text);
+  }
+
+  .plan-price {
+    display: flex;
+    align-items: baseline;
+    gap: var(--space-1);
+  }
+
+  .price-amount {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: var(--text-4xl);
+    color: var(--color-text);
+    line-height: 1;
+  }
+
+  .price-period {
+    font-size: var(--text-sm);
+    color: var(--color-text-faint);
+  }
+
+  .plan-early-price {
+    font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+
+  .plan-features {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+  }
+
+  .plan-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+  }
+
+  .feature-check {
+    color: var(--color-success);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .feature-disabled {
+    color: var(--color-text-faint) !important;
+  }
+
+  .feature-disabled span {
+    color: var(--color-text-faint);
+  }
+
+  .pricing-cta {
+    margin-top: var(--space-10);
+    text-align: center;
+  }
+
+  @media (max-width: 960px) {
+    .early-access-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    .pricing-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .pricing-card--featured {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .btn-lg {
+      width: 100%;
+      justify-content: center;
+    }
+  }
+</style>

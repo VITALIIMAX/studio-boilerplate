@@ -4,25 +4,20 @@ import ContactForm from '../components/sections/ContactForm.astro';
 import { siteConfig } from '../../site.config';
 ---
 
-<BaseLayout title="Контакты" description="Свяжитесь с нами для обсуждения вашего проекта">
+<BaseLayout
+  title={`Контакты — ${siteConfig.name}`}
+  description="Свяжитесь с командой FinTrack. Email, Telegram и форма для запроса раннего доступа."
+>
   <section class="contacts-hero">
     <div class="container container--default">
-      <h1>Контакты</h1>
-      <p>Готовы обсудить ваш проект. Напишите или позвоните.</p>
+      <h1>Связаться с нами</h1>
+      <p>Вопросы по продукту, партнёрства или просто хотите попробовать — пишите.</p>
     </div>
   </section>
 
   <section class="contacts-info">
     <div class="container container--default">
       <div class="contacts-grid">
-        <a href={`tel:${siteConfig.phone.replace(/\s/g, '')}`} class="contact-item card">
-          <div class="contact-icon" aria-hidden="true">📞</div>
-          <div>
-            <p class="contact-label">Телефон</p>
-            <strong class="contact-value">{siteConfig.phone}</strong>
-          </div>
-        </a>
-
         <a href={`mailto:${siteConfig.email}`} class="contact-item card">
           <div class="contact-icon" aria-hidden="true">✉️</div>
           <div>
@@ -34,16 +29,24 @@ import { siteConfig } from '../../site.config';
         <a href={siteConfig.telegram} target="_blank" rel="noopener" class="contact-item card">
           <div class="contact-icon" aria-hidden="true">💬</div>
           <div>
-            <p class="contact-label">Telegram</p>
-            <strong class="contact-value">Написать в Telegram</strong>
+            <p class="contact-label">Telegram-канал</p>
+            <strong class="contact-value">@fintrack_app</strong>
           </div>
         </a>
 
         <div class="contact-item card">
           <div class="contact-icon" aria-hidden="true">📍</div>
           <div>
-            <p class="contact-label">Адрес</p>
+            <p class="contact-label">Локация</p>
             <strong class="contact-value">{siteConfig.address}</strong>
+          </div>
+        </div>
+
+        <div class="contact-item card">
+          <div class="contact-icon" aria-hidden="true">⚡</div>
+          <div>
+            <p class="contact-label">Время ответа</p>
+            <strong class="contact-value">Обычно в течение часа</strong>
           </div>
         </div>
       </div>
@@ -51,8 +54,8 @@ import { siteConfig } from '../../site.config';
   </section>
 
   <ContactForm
-    heading="Напишите нам"
-    subheading="Заполните форму и мы ответим в течение часа в рабочее время"
+    heading="Запросить ранний доступ"
+    subheading="Оставьте контакт — пришлём приглашение и зафиксируем льготную цену"
   />
 </BaseLayout>
 
@@ -86,7 +89,10 @@ import { siteConfig } from '../../site.config';
     gap: var(--space-4);
     text-decoration: none;
     color: inherit;
-    transition: box-shadow var(--transition-interactive), border-color var(--transition-interactive), transform var(--transition-interactive);
+    transition:
+      box-shadow var(--transition-interactive),
+      border-color var(--transition-interactive),
+      transform var(--transition-interactive);
   }
 
   .contact-item:hover {

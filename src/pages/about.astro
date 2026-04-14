@@ -4,62 +4,110 @@ import CTABanner from '../components/sections/CTABanner.astro';
 import Stats from '../components/sections/Stats.astro';
 import { siteConfig } from '../../site.config';
 
-const team = [
-  { name: 'Алексей Иванов', role: 'CEO & Lead Developer', photo: '' },
-  { name: 'Мария Соколова', role: 'UX/UI Designer', photo: '' },
-  { name: 'Никита Орлов', role: 'Frontend Developer', photo: '' },
-  { name: 'Екатерина Власова', role: 'Project Manager', photo: '' },
+const stats = [
+  { value: '40', label: 'млн брокерских счетов в РФ', suffix: '+' },
+  { value: '13', label: 'млн владельцев криптовалюты', suffix: ' млн' },
+  { value: '1', label: 'приложение вместо пяти', suffix: '' },
 ];
 
-const stats = [
-  { value: '6', label: 'Лет на рынке', suffix: '+' },
-  { value: '127', label: 'Проектов', suffix: '+' },
-  { value: '98', label: 'Довольных клиентов', suffix: '%' },
+const team = [
+  { name: 'Антон Волков', role: 'CEO & Co-founder', bio: 'Инвестор с 8-летним опытом. Придумал FinTrack, когда устал копипастить данные из пяти брокерских приложений.' },
+  { name: 'Кирилл Смирнов', role: 'CTO & Co-founder', bio: 'Разрабатывает высоконагруженные сервисы 10+ лет. Отвечает за архитектуру, безопасность и интеграции.' },
+  { name: 'Дарья Кузьмина', role: 'Product Designer', bio: 'Проектирует финтех-интерфейсы. Убеждена, что аналитика должна быть красивой и понятной.' },
+  { name: 'Иван Лукьянов', role: 'AI Engineer', bio: 'Специализируется на LLM-приложениях. Строит ИИ-ассистента, который знает ваш портфель лучше вас.' },
 ];
 ---
 
-<BaseLayout title="О нас" description={`О компании ${siteConfig.name} — команда, ценности, история`}>
+<BaseLayout
+  title={`О продукте — ${siteConfig.name}`}
+  description="FinTrack — дневник инвестора с ИИ-ассистентом. История, команда и миссия продукта."
+>
+  <!-- Hero -->
   <section class="about-hero">
     <div class="container container--default">
-      <h1>О нас</h1>
+      <div class="badge badge-primary">О продукте</div>
+      <h1>Мы строим инструмент,<br />которого нам самим не хватало</h1>
       <p class="about-lead">
-        Мы — команда разработчиков и дизайнеров, которая помогает бизнесу расти в интернете.
-        С {new Date().getFullYear() - 6} года создаём сайты, которые работают на результат.
+        FinTrack родился из личной боли: держишь акции на МосБирже, крипту на Bybit,
+        ещё что-то в ИИС — и нигде нет единой картины. Мы решили это исправить.
       </p>
     </div>
   </section>
 
   <Stats stats={stats} />
 
-  <section class="about-values">
+  <!-- Mission -->
+  <section class="about-mission">
     <div class="container container--default">
-      <h2>Наши ценности</h2>
-      <div class="values-grid">
-        {[
-          { icon: '🎯', title: 'Результат', desc: 'Каждое решение оцениваем через призму бизнес-метрик клиента.' },
-          { icon: '🤝', title: 'Честность', desc: 'Говорим прямо о сроках, стоимости и рисках. Никаких сюрпризов.' },
-          { icon: '⚡', title: 'Скорость', desc: 'Уважаем ваше время. Держим дедлайны и оперативно решаем вопросы.' },
-          { icon: '🔧', title: 'Качество', desc: 'Код ревью, тесты, CI/CD — техническое качество не обсуждается.' },
-        ].map((v) => (
-          <div class="value-card card">
-            <div class="value-icon" aria-hidden="true">{v.icon}</div>
-            <h3>{v.title}</h3>
-            <p>{v.desc}</p>
+      <div class="mission-grid">
+        <div class="mission-text">
+          <h2>Миссия</h2>
+          <p>
+            Сделать управление личным портфелем таким же простым, как чтение новостей.
+            Без Excel, без copy-paste, без ручного обновления котировок.
+          </p>
+          <p>
+            Частный инвестор должен тратить время на анализ и решения —
+            а не на сбор данных. ИИ-ассистент берёт рутину на себя.
+          </p>
+        </div>
+        <div class="mission-values">
+          {[
+            { icon: '🔒', title: 'Безопасность прежде всего', desc: 'Read-only API. Никаких ордеров от вашего имени. Ключи шифруются.' },
+            { icon: '🎯', title: 'Только нужное', desc: 'Никаких лишних функций. Каждый экран — ответ на реальный вопрос инвестора.' },
+            { icon: '🤖', title: 'ИИ в контексте данных', desc: 'Ассистент знает ваш конкретный портфель, а не отвечает в вакууме.' },
+            { icon: '📱', title: 'Везде, где вы есть', desc: 'PWA в браузере и Telegram Mini App — один аккаунт, любое устройство.' },
+          ].map((v) => (
+            <div class="value-card card">
+              <div class="value-icon" aria-hidden="true">{v.icon}</div>
+              <h3>{v.title}</h3>
+              <p>{v.desc}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="about-team">
+    <div class="container container--default">
+      <h2>Команда</h2>
+      <p class="team-lead">Четыре человека с опытом в финтехе, AI и продуктовой разработке.</p>
+      <div class="team-grid">
+        {team.map((member) => (
+          <div class="team-card card">
+            <div class="team-avatar" aria-hidden="true">{member.name.charAt(0)}</div>
+            <div class="team-info">
+              <h3 class="team-name">{member.name}</h3>
+              <p class="team-role">{member.role}</p>
+              <p class="team-bio">{member.bio}</p>
+            </div>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <section class="about-team">
+  <!-- Roadmap -->
+  <section class="about-roadmap">
     <div class="container container--default">
-      <h2>Команда</h2>
-      <div class="team-grid">
-        {team.map((member) => (
-          <div class="team-card card">
-            <div class="team-avatar" aria-hidden="true">{member.name.charAt(0)}</div>
-            <h3 class="team-name">{member.name}</h3>
-            <p class="team-role">{member.role}</p>
+      <h2>Что дальше</h2>
+      <p class="roadmap-lead">Публичный роадмап. Голосуйте за функции в Telegram-канале.</p>
+      <div class="roadmap-list">
+        {[
+          { status: 'done', label: 'Готово', item: 'Базовый портфель и P&L' },
+          { status: 'done', label: 'Готово', item: 'Интеграция Bybit read-only API' },
+          { status: 'done', label: 'Готово', item: 'Еженедельные авто-сводки' },
+          { status: 'active', label: 'В разработке', item: 'ИИ-ассистент (бета)' },
+          { status: 'active', label: 'В разработке', item: 'Ежедневные сводки' },
+          { status: 'planned', label: 'Скоро', item: 'Интеграция Binance и OKX' },
+          { status: 'planned', label: 'Скоро', item: 'Авто-импорт из Тинькофф Инвестиций' },
+          { status: 'planned', label: 'В плане', item: 'Telegram уведомления по событиям' },
+        ].map((r) => (
+          <div class={`roadmap-item roadmap-item--${r.status}`}>
+            <span class={`roadmap-status roadmap-status--${r.status}`}>{r.label}</span>
+            <span class="roadmap-text">{r.item}</span>
           </div>
         ))}
       </div>
@@ -67,9 +115,9 @@ const stats = [
   </section>
 
   <CTABanner
-    heading="Давайте работать вместе"
-    subheading="Расскажите о вашем проекте — подберём оптимальное решение."
-    ctaText="Связаться с нами"
+    heading="Станьте частью раннего доступа"
+    subheading="Помогите нам сделать FinTrack лучше — и зафиксируйте льготную цену навсегда."
+    ctaText="Получить доступ"
     ctaHref="/contacts"
   />
 </BaseLayout>
@@ -77,10 +125,15 @@ const stats = [
 <style>
   .about-hero {
     padding-block: var(--space-20) var(--space-16);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
   }
 
   .about-hero h1 {
-    margin-bottom: var(--space-5);
+    font-size: var(--text-4xl);
+    line-height: 1.15;
+    margin-block: var(--space-4) 0;
   }
 
   .about-lead {
@@ -90,55 +143,88 @@ const stats = [
     line-height: 1.7;
   }
 
-  .about-values,
-  .about-team {
+  /* Mission */
+  .about-mission {
     background-color: var(--color-surface);
+    padding-block: var(--space-24);
   }
 
-  .about-values h2,
-  .about-team h2 {
-    margin-bottom: var(--space-10);
-  }
-
-  .values-grid {
+  .mission-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-16);
+    align-items: start;
+  }
+
+  .mission-text {
+    display: flex;
+    flex-direction: column;
     gap: var(--space-5);
   }
 
+  .mission-text h2 {
+    margin: 0;
+  }
+
+  .mission-text p {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .mission-values {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-4);
+  }
+
   .value-icon {
-    font-size: 2rem;
-    margin-bottom: var(--space-4);
+    font-size: 1.75rem;
+    margin-bottom: var(--space-3);
   }
 
   .value-card h3 {
-    font-size: var(--text-xl);
-    margin-bottom: var(--space-3);
+    font-size: var(--text-base);
+    font-weight: 700;
+    margin-bottom: var(--space-2);
   }
 
   .value-card p {
     color: var(--color-text-muted);
     font-size: var(--text-sm);
-    line-height: 1.7;
+    line-height: 1.6;
+  }
+
+  /* Team */
+  .about-team {
+    padding-block: var(--space-24);
+  }
+
+  .about-team h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .team-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-12);
   }
 
   .team-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    grid-template-columns: repeat(2, 1fr);
     gap: var(--space-5);
-    text-align: center;
   }
 
   .team-card {
-    align-items: center;
     display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
+    align-items: flex-start;
+    gap: var(--space-5);
   }
 
   .team-avatar {
-    width: 80px;
-    height: 80px;
+    width: 56px;
+    height: 56px;
     border-radius: var(--radius-full);
     background-color: var(--color-primary-highlight);
     color: var(--color-primary);
@@ -147,16 +233,113 @@ const stats = [
     justify-content: center;
     font-family: var(--font-display);
     font-weight: 700;
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
+    flex-shrink: 0;
+  }
+
+  .team-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
   }
 
   .team-name {
     font-size: var(--text-base);
-    font-weight: 600;
+    font-weight: 700;
+    margin: 0;
   }
 
   .team-role {
     font-size: var(--text-sm);
+    color: var(--color-primary);
+    font-weight: 500;
+  }
+
+  .team-bio {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    margin-top: var(--space-1);
+  }
+
+  /* Roadmap */
+  .about-roadmap {
+    background-color: var(--color-surface);
+    padding-block: var(--space-24);
+  }
+
+  .about-roadmap h2 {
+    margin-bottom: var(--space-3);
+  }
+
+  .roadmap-lead {
+    font-size: var(--text-lg);
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-10);
+  }
+
+  .roadmap-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 560px;
+  }
+
+  .roadmap-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .roadmap-status {
+    font-size: var(--text-xs);
+    font-weight: 700;
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    flex-shrink: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+
+  .roadmap-status--done {
+    background-color: rgb(22 163 74 / 0.12);
+    color: var(--color-success);
+  }
+
+  .roadmap-status--active {
+    background-color: rgb(37 99 235 / 0.12);
+    color: var(--color-primary);
+  }
+
+  .roadmap-status--planned {
+    background-color: var(--color-surface-2);
     color: var(--color-text-faint);
+  }
+
+  .roadmap-text {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    font-weight: 500;
+  }
+
+  @media (max-width: 768px) {
+    .mission-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-10);
+    }
+
+    .team-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .mission-values {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

@@ -3,9 +3,9 @@ import { siteConfig } from '../../../site.config';
 import { isEnabled } from '../../lib/features';
 
 const navItems = [
-  { label: 'Услуги', href: '/services' },
-  { label: 'Проекты', href: '/#cases' },
-  { label: 'О нас', href: '/about' },
+  { label: 'Возможности', href: '/#features' },
+  { label: 'Тарифы', href: '/pricing' },
+  { label: 'О продукте', href: '/about' },
   ...(isEnabled('blog') ? [{ label: 'Блог', href: '/blog' }] : []),
   { label: 'Контакты', href: '/contacts' },
 ];
@@ -74,8 +74,8 @@ const currentPath = Astro.url.pathname;
         </button>
       )}
 
-      <a href="/contacts" class="btn btn-primary header-cta">
-        Связаться
+      <a href="/#contact" class="btn btn-primary header-cta">
+        Ранний доступ
       </a>
 
       <!-- Hamburger (mobile) -->
@@ -106,8 +106,8 @@ const currentPath = Astro.url.pathname;
         </li>
       ))}
       <li>
-        <a href="/contacts" class="btn btn-primary" style="width:100%;justify-content:center">
-          Связаться
+        <a href="/#contact" class="btn btn-primary" style="width:100%;justify-content:center">
+          Ранний доступ
         </a>
       </li>
     </ul>
